@@ -61,7 +61,7 @@ Agent Bridge verbindet cloudbasierte Programmierassistenten über einen selbst g
 
 本项目声援 [MITNC 倡议](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE)，采用自己的 [Agent Bridge 免费软件专有许可协议 1.0](LICENSE)。允许个人及企业内部使用、自行部署和免费分享完整原版发行包。协议列明了转售、修改、商业托管和模型接入限制。
 
-Anthropic 及其关联公司的模型（含 Claude 系列）禁止接入。主导助手须如实申报供应商和具体型号。Bridge 与调度器分别检查自报信息，申报记录仅在两端内存中保留 168 小时。切换模型时须重新申报。此机制依赖调用方如实声明，无法独立证明实际推理模型。
+Anthropic 及其关联公司的模型（含 Claude 系列）禁止接入。主导助手须如实申报供应商和具体型号。Bridge 与调度器分别检查自报信息，申报记录仅在两端内存中保留 168 小时。切换模型时须重新申报。此机制依赖调用方如实声明。
 
 ## 反馈
 
