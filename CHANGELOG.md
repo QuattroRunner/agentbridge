@@ -1,11 +1,12 @@
 # 版本记录
 
-## 调度器 1.5.0 · 功能预览
+## 调度器 1.5.0
 
-- Windows x64 和 macOS 通用版可直接连接本机 Ollama 或 llama.cpp。管理页支持刷新模型列表、设置上下文、调整监听端口和登录自启。[原生部署与设置预览](docs/DEPLOY.md#preview)
+- 新增 Windows x64 和 macOS 通用版，可直接连接本机 Ollama 或 llama.cpp。管理页支持刷新模型列表、设置上下文、调整监听端口和登录自启。[原生部署与设置](docs/DEPLOY.md)
+- Linux amd64 和 arm64 镜像增加 Ollama 支持。Docker 用户请同时更新镜像和 Compose 文件，沿用原有 `.env` 与数据卷。[部署文件](docker-compose.yml)
 - 联网设置可以分别授权主导模型和直连的本地模型。支持 DuckDuckGo、Wikipedia 和外部搜索 MCP。本地模型搜索时释放推理槽，取得结果后重新排队。
 
-当前[公开下载](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0)和仓库内的 Docker Compose 文件对应 v1.4.0。
+调度器 1.5.0 兼容桌面端 1.4.0。更新前请暂停收单，完成或退回在途任务。重启后由主导助手重新申报模型，按需重新派单。[下载调度器](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [桌面端与调度器校验清单](SHA256SUMS)
 
 ## 1.4.0 · 首个公开发行版
 
@@ -15,4 +16,4 @@
 - 主导模型首次接入需通过 `bridge_identify` 申报供应商和具体型号。两端在内存中保存申报，最长有效期为 168 小时。适用的模型限制与使用范围见[免费软件专有许可](LICENSE)。
 - Windows 安装程序支持选择安装目录、升级保留用户数据及从系统应用列表卸载。卸载时会单独询问每个外部项目源码目录的处理方式。[升级和卸载](docs/INSTALL.md)
 
-请配套使用 1.4.0 桌面端和调度器。升级后在桌面端重新生成接入文档，重载 MCP 并申报主导模型。四个发行文件的 SHA-256 可在[校验清单](SHA256SUMS)中查看。
+首次接入请在桌面端生成接入文档，重载 MCP 并申报主导模型。四个 1.4.0 发行文件的 SHA-256 可在[当版校验清单](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/SHA256SUMS)中查看。

@@ -1,6 +1,6 @@
 services:
   scheduler:
-    image: agent-bridge-scheduler:1.4.0-${SCHEDULER_ARCH:-amd64}
+    image: agent-bridge-scheduler:1.5.0-${SCHEDULER_ARCH:-amd64}
     pull_policy: never
     restart: unless-stopped
     logging:
@@ -8,6 +8,7 @@ services:
     ports:
       - "${LISTEN_IP:-127.0.0.1}:${HOST_PORT:-18420}:18420"
     environment:
+      BIND: 0.0.0.0
       PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:18420}
       BACKEND: ${BACKEND:-mock}
       MODEL: ${MODEL:-demo}

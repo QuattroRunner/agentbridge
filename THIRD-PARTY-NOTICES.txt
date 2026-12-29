@@ -1,7 +1,8 @@
-Agent Bridge 1.4.0 · Third-party notices
+Agent Bridge Desktop 1.4.0 · Scheduler 1.5.0 · Third-party notices
 第三方组件保留各自的许可。以下声明适用于相应组件。
 
-The scheduler image includes the Go runtime and a CA certificate bundle
+The native scheduler and container image include the Go runtime and
+standard library. The container image also includes a CA certificate bundle
 from Alpine Linux (Mozilla CA certificates). The certificates are owned by
 their respective issuers. Mozilla's CA certificate database is available at
 https://curl.se/docs/caextract.html under MPL 2.0.

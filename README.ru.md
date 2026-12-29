@@ -4,7 +4,7 @@
 
 Продолжайте работать с выбранной облачной моделью в Cursor или ChatGPT (Codex) и подключите к разработке локальную языковую модель (LLM) в том же чате. Agent Bridge связывает обе модели через локальный MCP-сервер. Переключать модель или открывать второй чат не нужно.
 
-[Скачать v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [Лицензия](LICENSE) · [Обратная связь](https://github.com/QuattroRunner/agentbridge/issues)
+[Планировщик v1.5.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [Приложение v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [Лицензия](LICENSE) · [Обратная связь](https://github.com/QuattroRunner/agentbridge/issues)
 
 ![Обзор приложения с подключением Cursor и Codex к планировщику и Ollama через локальный сервер MCP](docs/images/overview-ru.png)
 
@@ -29,7 +29,7 @@
 
 **Несколько проектов могут использовать один сервер инференса.** Планировщик ставит запросы к локальной модели от разных проектов и компьютеров в очередь и обрабатывает их по одному. Пока на Mac выполняются тесты одного проекта, локальная модель может проверять код другого проекта с компьютера под Windows. В обоих облачных чатах работа продолжается.
 
-## Предварительный обзор планировщика v1.5.0
+## Планировщик v1.5.0
 
 Чтобы задействовать видеокарту компьютера, запустите планировщик прямо в Windows или macOS и подключите его к Ollama или llama.cpp на том же компьютере. Движок инференса загружает модель и управляет ускорением на GPU. На панели управления видны подключённые устройства, число запросов в очереди и заданный размер контекста.
 
@@ -52,21 +52,31 @@
 
 Эту версию можно развернуть на собственной инфраструктуре и бесплатно использовать в личных целях и внутри компании. В настольном приложении и панели управления планировщиком доступны семь вариантов локализации — упрощённый китайский, традиционный китайский, английский, японский, французский, русский и немецкий. Можно выбрать светлую или тёмную тему либо использовать настройки системы.
 
-Выберите настольное приложение для своей платформы и образ планировщика для архитектуры хоста Docker. После загрузки сверьте контрольные суммы с файлом [SHA256SUMS](SHA256SUMS).
+Установите приложение v1.4.0 на каждом компьютере для разработки. Выберите одну сборку планировщика v1.5.0 для машины, на которой работает модель. Один планировщик могут использовать несколько компьютеров. Сверьте контрольные суммы с [SHA256SUMS](SHA256SUMS).
 
-| Платформа | Скачать v1.4.0 |
-|---|---|
-| macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
-| Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
-| Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz) |
-| Linux Docker · ARM64 | [Agent-Bridge-Scheduler-1.4.0-linux-arm64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-Scheduler-1.4.0-linux-arm64.tar.gz) |
+| Компонент | Платформа | Скачать |
+|---|---|---|
+| Приложение | macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
+| Приложение | Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
+| Планировщик | macOS · Apple Silicon / Intel | [Agent-Bridge-Scheduler-1.5.0-mac-universal.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-mac-universal.zip) |
+| Планировщик | Windows · x64 | [Agent-Bridge-Scheduler-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-win-x64.zip) |
+| Планировщик | Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz) |
+| Планировщик | Linux Docker · ARM64 | [Agent-Bridge-Scheduler-1.5.0-linux-arm64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-arm64.tar.gz) |
 
 ### Запуск планировщика
+
+#### Windows · macOS
+
+1. Подготовьте локальную модель и запустите Ollama (порт по умолчанию `11434`) или `llama-server` из llama.cpp (порт по умолчанию `8080`).
+2. Полностью распакуйте ZIP-архив планировщика. Дважды щёлкните `Agent-Bridge-Scheduler.exe` в Windows или `Start.command` в macOS. Оставьте терминал открытым.
+3. Войдите в [панель управления](http://127.0.0.1:18420/) с токеном из строки `Admin token` в терминале. Выберите движок, обновите список моделей, выберите и сохраните модель. Нажмите «Добавить устройство» и выдайте отдельный токен для каждого компьютера.
+
+#### Linux · Docker
 
 Скачайте или клонируйте репозиторий. Поместите архив образа в каталог с файлами [docker-compose.yml](docker-compose.yml) и [.env.example](.env.example). Выполните в этом каталоге команды для Linux x86-64 и Docker Compose v2 с поддержкой `--wait`. Для ARM64 замените `amd64` на `arm64` в имени архива и перед запуском контейнера в файле `.env` задайте для `SCHEDULER_ARCH` значение `arm64`.
 
 ```sh
-docker load -i Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz
+docker load -i Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz
 test -e .env || cp .env.example .env
 chmod 600 .env
 docker compose up -d --wait
@@ -75,7 +85,7 @@ docker compose exec scheduler scheduler admin-token
 
 На хосте Docker откройте [панель управления планировщиком](http://127.0.0.1:18420/). Войдите с токеном администратора из терминала и выпустите отдельный токен устройства для каждого компьютера. По умолчанию доступ открыт только с самого хоста. Чтобы подключить другие компьютеры, в файле `.env` задайте `LISTEN_IP` и `PUBLIC_URL`, повторно выполните `docker compose up -d --wait` и обновите адрес для подключения клиентов в панели управления.
 
-По умолчанию включён режим `BACKEND=mock`, в котором можно проверить весь процесс на тестовых данных. Для работы с реальной моделью подготовьте её веса и разверните сервис инференса. Приостановите приём задач и дождитесь завершения текущего запроса к модели. Настройте прямое подключение к llama (`llama_direct`) или Qwen4 MCP (`qwen4_mcp`), укажите `BACKEND_URL` и `MODEL`. Примените настройки и возобновите приём задач. [Развёртывание планировщика (на китайском)](docs/DEPLOY.md)
+В режиме `BACKEND=mock` можно проверить весь процесс на тестовых данных. Чтобы подключить модель, приостановите приём задач и дождитесь завершения инференса. В файле `.env` задайте для `BACKEND` значение `ollama`, `llama_direct` или `qwen4_mcp`. Укажите доступный из контейнера адрес `BACKEND_URL` и имя модели в `MODEL`. Повторно выполните `docker compose up -d --wait`, проверьте соединение и возобновите приём задач. [Развёртывание планировщика (на китайском)](docs/DEPLOY.md)
 
 ### Подключение ИИ-ассистента для программирования
 
@@ -88,7 +98,7 @@ docker compose exec scheduler scheduler admin-token
 
 - **Очередь.** Состояние очереди хранится в оперативной памяти. После перезапуска планировщика ассистент, отправивший задачу, проверяет уже полученные результаты и решает, отправлять ли задачу повторно.
 - **Файлы и тесты.** Настольное приложение читает только явно выбранные данные из разрешённых проектов и запускает тесты по предустановкам, зарегистрированным на этом компьютере. Выбранные данные и сводки результатов тестов передаются планировщику и настроенному сервису инференса.
-- **Поиск в интернете.** Планировщик пересылает запросы на отдельно настроенный MCP-сервер поиска. Если поиск включён, отправляйте только те ключевые слова и URL, которые разрешено передавать общедоступным поисковым сервисам.
+- **Поиск в интернете.** Если поиск включён, планировщик отправляет запросы выбранной поисковой системе или внешнему серверу MCP. Используйте только те ключевые слова и URL, которые разрешено передавать публичным сервисам.
 - **Журналы.** Для журналов локальных тестов и диагностических журналов планировщика действуют отдельные лимиты — до 7 дней и до 512 MiB для каждой группы. Для записей о задачах, материалов проверок и настроек действуют собственные правила хранения.
 
 ## Допуск моделей и лицензия

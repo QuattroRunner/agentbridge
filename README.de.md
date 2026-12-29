@@ -4,7 +4,7 @@
 
 Nutze in Cursor oder ChatGPT (Codex) weiterhin das Cloud-Modell deiner Wahl und beziehe im selben Chat ein lokales Sprachmodell (LLM) in die Entwicklung ein. Agent Bridge verbindet beide Modelle über einen MCP-Dienst auf deinem Rechner. So kannst du mit beiden arbeiten, ohne das Modell zu wechseln oder ein zweites Chatfenster zu öffnen.
 
-[Version 1.4.0 herunterladen](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [Lizenz](LICENSE) · [Problem melden](https://github.com/QuattroRunner/agentbridge/issues)
+[Scheduler v1.5.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [Desktop-App v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [Lizenz](LICENSE) · [Problem melden](https://github.com/QuattroRunner/agentbridge/issues)
 
 ![Desktop-Übersicht mit Cursor und Codex, die über den lokalen MCP-Server mit dem Scheduler und Ollama verbunden sind](docs/images/overview-de.png)
 
@@ -29,7 +29,7 @@ Angenommen, ein Download-Manager soll **unterbrochene Downloads fortsetzen** kö
 
 **Mehrere Projekte können denselben Inferenzdienst nutzen.** Der Scheduler reiht lokale Inferenzanfragen aus unterschiedlichen Projekten und von verschiedenen Rechnern in eine Warteschlange ein und verarbeitet sie nacheinander. Während auf einem Mac lokale Tests laufen, kann das lokale Modell den Code eines anderen Projekts auf einem Windows-PC prüfen. Die beiden Cloud-Assistenten können in ihren jeweiligen Sitzungen weiterarbeiten.
 
-## Vorschau auf den Scheduler v1.5.0
+## Scheduler v1.5.0
 
 Um die GPU deines Rechners zu nutzen, starte den Scheduler direkt unter Windows oder macOS und verbinde ihn mit Ollama oder llama.cpp auf demselben Rechner. Die Inferenz-Engine lädt das Modell und steuert die GPU-Beschleunigung. Im Dashboard siehst du die verbundenen Geräte, die Zahl der wartenden Anfragen und die eingestellte Kontextlänge.
 
@@ -52,21 +52,31 @@ Du kannst die Suche für das leitende Modell und das direkt angebundene lokale M
 
 Du kannst diese Version selbst hosten und privat sowie unternehmensintern kostenlos nutzen. Die Desktop-App und die Verwaltungsoberfläche des Schedulers unterstützen vereinfachtes und traditionelles Chinesisch, Englisch, Japanisch, Französisch, Russisch und Deutsch. Wähle das helle oder dunkle Design oder übernimm die Systemeinstellung.
 
-Wähle die Desktop-App für deine Plattform und das Scheduler-Image für die Architektur deines Docker-Hosts. Vergleiche die Prüfsummen der Downloads mit [SHA256SUMS](SHA256SUMS).
+Installiere die Desktop-App v1.4.0 auf jedem Entwicklungsrechner. Wähle ein Paket des Schedulers v1.5.0 für den Rechner, auf dem das Modell läuft. Mehrere Rechner können diesen Scheduler gemeinsam nutzen. Prüfe die Downloads mit [SHA256SUMS](SHA256SUMS).
 
-| Plattform | Download v1.4.0 |
-|---|---|
-| macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
-| Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
-| Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz) |
-| Linux Docker · ARM64 | [Agent-Bridge-Scheduler-1.4.0-linux-arm64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-Scheduler-1.4.0-linux-arm64.tar.gz) |
+| Komponente | Plattform | Download |
+|---|---|---|
+| Desktop-App | macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
+| Desktop-App | Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
+| Scheduler | macOS · Apple Silicon / Intel | [Agent-Bridge-Scheduler-1.5.0-mac-universal.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-mac-universal.zip) |
+| Scheduler | Windows · x64 | [Agent-Bridge-Scheduler-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-win-x64.zip) |
+| Scheduler | Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz) |
+| Scheduler | Linux Docker · ARM64 | [Agent-Bridge-Scheduler-1.5.0-linux-arm64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-arm64.tar.gz) |
 
 ### Scheduler starten
+
+#### Windows · macOS
+
+1. Bereite ein lokales Modell vor und starte Ollama (Standardport `11434`) oder `llama-server` von llama.cpp (Standardport `8080`).
+2. Entpacke das gesamte ZIP-Archiv des Schedulers. Öffne unter Windows `Agent-Bridge-Scheduler.exe` oder unter macOS `Start.command` per Doppelklick. Lass das Terminal geöffnet.
+3. Melde dich mit dem im Terminal angezeigten `Admin token` am [Dashboard](http://127.0.0.1:18420/) an. Wähle die Engine, aktualisiere die Modellliste, wähle ein Modell und speichere es. Erstelle unter „Gerät hinzufügen“ für jeden Entwicklungsrechner ein eigenes Geräte-Token.
+
+#### Linux · Docker
 
 Lade dieses Repository herunter oder klone es. Lege das Image-Archiv in dasselbe Verzeichnis wie [docker-compose.yml](docker-compose.yml) und [.env.example](.env.example). Die folgenden Befehle gelten für Linux x86-64 mit einer Version von Docker Compose v2, die `--wait` unterstützt. Ersetze bei ARM64 im Dateinamen des Images `amd64` durch `arm64`. Setze vor dem Start in `.env` die Variable `SCHEDULER_ARCH` auf `arm64`.
 
 ```sh
-docker load -i Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz
+docker load -i Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz
 test -e .env || cp .env.example .env
 chmod 600 .env
 docker compose up -d --wait
@@ -75,7 +85,7 @@ docker compose exec scheduler scheduler admin-token
 
 Öffne auf dem Docker-Host die [Verwaltungsoberfläche des Schedulers](http://127.0.0.1:18420/). Melde dich mit dem im Terminal angezeigten Admin-Token an und erstelle für jeden Rechner ein eigenes Gerätetoken. Standardmäßig ist der Zugriff nur vom Docker-Host aus möglich. Um weitere Rechner zu verbinden, lege in `.env` die Werte für `LISTEN_IP` und `PUBLIC_URL` fest, führe `docker compose up -d --wait` erneut aus und aktualisiere die Zugriffsadresse für die Clients in der Verwaltungsoberfläche.
 
-Mit der Standardeinstellung `BACKEND=mock` kannst du den Ablauf mit simulierten Antworten testen. Für echte Inferenz benötigst du eigene Modellgewichte und einen Inferenzdienst. Pausiere die Annahme neuer Aufgaben und warte, bis die laufende Inferenz abgeschlossen ist. Wähle die direkte Anbindung an llama (`llama_direct`) oder Qwen4 MCP (`qwen4_mcp`) und konfiguriere `BACKEND_URL` und `MODEL`. Übernimm die Einstellungen und aktiviere die Aufgabenannahme wieder. [Anleitung zur Bereitstellung des Schedulers (auf Chinesisch)](docs/DEPLOY.md)
+Mit `BACKEND=mock` kannst du den Ablauf testen. Um ein Modell anzubinden, pausiere die Annahme neuer Aufgaben und warte, bis die laufende Inferenz abgeschlossen ist. Setze in `.env` den Wert von `BACKEND` auf `ollama`, `llama_direct` oder `qwen4_mcp`. Trage eine aus dem Container erreichbare `BACKEND_URL` und den Modellnamen unter `MODEL` ein. Führe erneut `docker compose up -d --wait` aus, prüfe die Verbindung und aktiviere die Aufgabenannahme wieder. [Anleitung zur Bereitstellung des Schedulers (auf Chinesisch)](docs/DEPLOY.md)
 
 ### Programmierassistenten verbinden
 
@@ -88,7 +98,7 @@ Mit der Standardeinstellung `BACKEND=mock` kannst du den Ablauf mit simulierten 
 
 - **Warteschlange.** Der Scheduler hält den Zustand der Warteschlange im Arbeitsspeicher. Nach einem Neustart des Schedulers prüft der federführende Assistent die vorhandenen Ergebnisse und entscheidet, ob er die Aufgabe erneut einreicht.
 - **Dateien und Tests.** Die Desktop-App liest nur ausdrücklich ausgewählte Inhalte aus freigegebenen Projekten und führt Tests nach den lokal hinterlegten Vorgaben aus. Die ausgewählten Inhalte und Zusammenfassungen der Testergebnisse gehen an den Scheduler und den konfigurierten Inferenzdienst.
-- **Websuche.** Der Scheduler leitet Anfragen an einen separat konfigurierten MCP-Suchdienst weiter. Verwende bei aktivierter Suche nur Suchbegriffe und URLs, die öffentlich abgefragt werden dürfen.
+- **Websuche.** Bei aktivierter Suche sendet der Scheduler Anfragen an die gewählte Suchmaschine oder den externen MCP-Server. Verwende nur Suchbegriffe und URLs, die öffentlich abgefragt werden dürfen.
 - **Protokolle.** Für die Testprotokolle der Desktop-App und die Diagnoseprotokolle des Schedulers gelten jeweils Obergrenzen von 7 Tagen und 512 MiB. Für den Aufgabenverlauf, Testnachweise und die Konfiguration gelten eigene Aufbewahrungsregeln.
 
 ## Modellzugang und Lizenz

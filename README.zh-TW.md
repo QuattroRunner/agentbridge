@@ -4,7 +4,7 @@
 
 在 Cursor 或 ChatGPT（Codex）裡，你可以繼續使用原先選定的雲端模型，讓本機大型語言模型在同一段對話中參與開發。Agent Bridge 透過本機的 MCP 服務串接兩者，省去切換模型或另外開啟聊天視窗的步驟。
 
-[下載 v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [使用授權](LICENSE) · [回報問題](https://github.com/QuattroRunner/agentbridge/issues)
+[排程器 v1.5.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [桌面版 v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [使用授權](LICENSE) · [回報問題](https://github.com/QuattroRunner/agentbridge/issues)
 
 ![桌面版總覽，顯示 Cursor 和 Codex 透過本機 MCP 連接排程器與 Ollama](docs/images/overview-zh-TW.png)
 
@@ -29,7 +29,7 @@
 
 **多個專案可以共用同一套推論服務。** 排程器會將不同專案與電腦送出的本機推論請求排入佇列，每次處理一筆。當 Mac 上的專案正在執行本機測試時，排程器可以讓本機模型為 Windows 上的另一個專案審查程式碼。兩個雲端對話都能繼續各自的工作。
 
-## 排程器 v1.5.0 預覽
+## 排程器 v1.5.0
 
 若想用自己電腦的顯示卡進行推論，可以在 Windows 或 macOS 上直接執行排程器，連接本機的 Ollama 或 llama.cpp。推論引擎負責載入模型與使用 GPU。管理頁面會顯示上線的裝置、等候推論的輪數，以及目前模型的上下文長度。
 
@@ -52,21 +52,31 @@
 
 本版本可自行部署，供個人及企業內部免費使用。桌面應用程式與排程管理頁面支援簡體中文、繁體中文、英文、日文、法文、俄文和德文，可選擇淺色、深色或跟隨系統的佈景主題。
 
-請依電腦平台選擇桌面應用程式，依 Docker 主機架構選擇排程器映像檔。下載後，請比對 [SHA256SUMS](SHA256SUMS) 中的雜湊值。
+每台開發電腦安裝桌面版 v1.4.0。在執行模型的電腦上選擇一種排程器 v1.5.0。多台電腦可共用一個排程器。下載後請比對 [SHA256SUMS](SHA256SUMS)。
 
-| 平台 | 下載 v1.4.0 |
-|---|---|
-| macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
-| Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
-| Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz) |
-| Linux Docker · ARM64 | [Agent-Bridge-Scheduler-1.4.0-linux-arm64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-Scheduler-1.4.0-linux-arm64.tar.gz) |
+| 元件 | 平台 | 下載 |
+|---|---|---|
+| 桌面版 | macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
+| 桌面版 | Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
+| 排程器 | macOS · Apple Silicon / Intel | [Agent-Bridge-Scheduler-1.5.0-mac-universal.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-mac-universal.zip) |
+| 排程器 | Windows · x64 | [Agent-Bridge-Scheduler-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-win-x64.zip) |
+| 排程器 | Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz) |
+| 排程器 | Linux Docker · ARM64 | [Agent-Bridge-Scheduler-1.5.0-linux-arm64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-arm64.tar.gz) |
 
 ### 啟動排程器
+
+#### Windows · macOS
+
+1. 在本機啟動 Ollama（預設連接埠 `11434`）或 llama.cpp 的 `llama-server`（預設連接埠 `8080`），並準備好本機模型。
+2. 完整解壓縮排程器 ZIP。在 Windows 按兩下 `Agent-Bridge-Scheduler.exe`，在 macOS 按兩下 `Start.command`。請保持終端機視窗開啟。
+3. 使用終端機顯示的 `Admin token` 登入[排程管理頁面](http://127.0.0.1:18420/)。選擇推論引擎，重新整理模型清單，選取並儲存模型。按一下「新增裝置」，為每台開發電腦分別核發裝置權杖。
+
+#### Linux · Docker
 
 下載或複製這個儲存庫，將映像檔的壓縮檔放到 [docker-compose.yml](docker-compose.yml) 和 [.env.example](.env.example) 所在的目錄。以下指令適用於 Linux x86-64 和支援 `--wait` 的 Docker Compose v2。使用 ARM64 時，請將下方映像檔名中的 `amd64` 改為 `arm64`，並在啟動前將 `.env` 裡的 `SCHEDULER_ARCH` 設為 `arm64`。
 
 ```sh
-docker load -i Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz
+docker load -i Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz
 test -e .env || cp .env.example .env
 chmod 600 .env
 docker compose up -d --wait
@@ -75,7 +85,7 @@ docker compose exec scheduler scheduler admin-token
 
 在 Docker 主機上，使用終端機顯示的管理員權杖登入[排程管理頁面](http://127.0.0.1:18420/)，為每台電腦分別核發裝置權杖。預設只允許從本機存取。如需讓其他電腦連線，請在 `.env` 設定 `LISTEN_IP` 和 `PUBLIC_URL`，重新執行 `docker compose up -d --wait`，並在管理頁面同步更新用戶端的連線位址。
 
-預設的 `BACKEND=mock` 可用來驗證流程。實際進行推論時，需自行準備模型權重和推論服務。請先暫停接收任務，等目前的推論完成，再選擇直接連線至 llama（`llama_direct`）或使用 Qwen4 MCP（`qwen4_mcp`），並設定 `BACKEND_URL` 和 `MODEL`。套用設定後即可恢復接收任務。[排程器部署指南（簡體中文）](docs/DEPLOY.md)
+預設的 `BACKEND=mock` 可用來驗證流程。要連接模型，請先暫停接收任務，等候推論完成。在 `.env` 將 `BACKEND` 設為 `ollama`、`llama_direct` 或 `qwen4_mcp`，填入容器能連線的 `BACKEND_URL` 和實際的 `MODEL`。再次執行 `docker compose up -d --wait`，確認後端可用後恢復接收任務。 [排程器部署指南（簡體中文）](docs/DEPLOY.md)
 
 ### 連接程式開發助理
 
@@ -88,7 +98,7 @@ docker compose exec scheduler scheduler admin-token
 
 - **佇列。** 佇列狀態儲存在記憶體中。排程器重新啟動後，由原本的主導助理核對已有的結果，再決定是否重新指派任務。
 - **檔案與測試。** 桌面應用程式只讀取已授權專案中明確選取的內容，並依照本機登錄的預設集執行測試。選取的內容與測試結果摘要會送至排程器和已設定的推論服務。
-- **網頁查詢。** 排程器會將查詢轉送至另外設定的搜尋 MCP 服務。啟用後，請只傳送允許公開查詢的關鍵字和網址。
+- **網頁查詢。** 啟用搜尋後，排程器會將查詢傳送至選定的搜尋引擎或外部 MCP。請只傳送允許公開查詢的關鍵字和網址。
 - **記錄。** 桌面端的測試記錄和排程器的診斷記錄各自最多保留 7 天，容量上限各為 512 MiB。任務記錄、測試佐證和設定各有獨立的保留規則。
 
 ## 模型使用限制與授權

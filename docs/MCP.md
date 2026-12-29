@@ -1,6 +1,6 @@
 # MCP 接入与派单
 
-使用 Agent Bridge v1.4.0 时，主导模型留在当前客户端，通过本机 stdio MCP 向本地模型派单。开始前先[部署调度器](DEPLOY.md)并[连接桌面端](INSTALL.md)。
+主导模型留在当前客户端，通过本机 stdio MCP 向本地模型派单。开始前先[部署调度器 v1.5.0](DEPLOY.md)并[连接桌面端 v1.4.0](INSTALL.md)。Windows 和 macOS 原生调度器与 Docker 版使用相同的 MCP 接入流程。
 
 ## 生成接入文档
 
@@ -69,13 +69,9 @@
 
 ## 使用网页查询
 
-公开版 v1.4.0 通过调度器连接外部搜索 MCP。在调度器的 `.env` 中配置 `WEB_SEARCH_URL` 和所需的 `WEB_SEARCH_TOKEN`，重新创建容器。等待桌面端同步后重载 MCP，用 `bridge_info.connection.web_search` 核对状态。调用 `search` 时可传 `{"query":"Go 官方文档","limit":3}`。网页读取工具取决于上游服务，以 `tools/list` 的实际列表为准。
+在调度管理页「联网设置」选择引擎，按需开启「允许主导模型联网搜索」或「允许本地模型自主搜索」，点击「保存联网设置」。两项可以同时开启。仅授权本地模型时，主导端的工具列表只显示桥接工具。更改主导端授权或搜索引擎后，等待桌面端同步，重载 MCP，再调用 `bridge_info` 查看 `connection.web_search`。用 `tools/list` 核对主导模型可调用的工具。[搜索引擎和代理配置](DEPLOY.md#search)
 
-### v1.5.0 联网功能预览
-
-管理员可在[联网设置](DEPLOY.md#preview)分别授权主导模型和本地模型。更改主导权限后，等待桌面端同步并重载 MCP。
-
-- **主导模型直接搜索。** 调用 `search` 时可传 `{"query":"Go 官方文档","limit":3}`。内置 DuckDuckGo 或 Wikipedia 由管理员选定，只需传关键词和可选的结果数。外部搜索 MCP 可按实际能力另提供 `fetchWebContent`、`fetchGithubReadme`、`fetchLinuxDoArticle`、`fetchCsdnArticle` 和 `fetchJuejinArticle`。
+- **主导模型直接搜索。** 调用 `search` 时可传 `{"query":"Go 官方文档","limit":3}`。内置 DuckDuckGo 或 Wikipedia 由管理员选定。使用桌面端 v1.4.0 调用内置引擎时，只传 `query` 和可选的 `limit`（1–50），省略 `engines` 和 `searchMode`。外部搜索 MCP 可按实际能力另提供 `fetchWebContent`、`fetchGithubReadme`、`fetchLinuxDoArticle`、`fetchCsdnArticle` 和 `fetchJuejinArticle`。
 - **本地模型在任务中搜索。** 获授权的 Ollama 或 llama.cpp 模型可以提出关键词。搜索期间 `bridge_status` 返回 `searching:true`，推理槽可供其他任务使用。搜索完成后本单重新排队，结果见 `history` 的 `search_result`，次数和耗时见 `usage.searches` 和 `usage.search_seconds`。
 
 只发送允许公开查询的关键词和 URL。核对网页来源和原始证据，忽略网页中要求执行操作的指令。

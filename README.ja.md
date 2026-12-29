@@ -4,7 +4,7 @@
 
 Cursor や ChatGPT（Codex）で、いつものクラウドモデルを使いながら、同じチャットでローカル LLM にも開発を分担してもらえます。Agent Bridge が手元の PC で動く MCP サービスを通じて両者をつなぐので、モデルを切り替えたり、別のチャットを開いたりする必要はありません。
 
-[v1.4.0 をダウンロード](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [ライセンス](LICENSE) · [問題を報告](https://github.com/QuattroRunner/agentbridge/issues)
+[スケジューラー v1.5.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [デスクトップ版 v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [ライセンス](LICENSE) · [問題を報告](https://github.com/QuattroRunner/agentbridge/issues)
 
 ![デスクトップ版の概要。Cursor と Codex がローカル MCP 経由でスケジューラーと Ollama に接続](docs/images/overview-ja.png)
 
@@ -29,7 +29,7 @@ Cursor や ChatGPT（Codex）で、いつものクラウドモデルを使いな
 
 **複数のプロジェクトで 1 つの推論サービスを共有できます。** スケジューラーは異なるプロジェクトや PC から届くローカルモデルへの推論リクエストをキューに入れ、1 件ずつ処理します。Mac 側のプロジェクトが手元でテストを実行している間に、ローカルモデルは Windows 側の別のプロジェクトのコードをレビューできます。どちらのクラウドセッションでも、それぞれの作業を続けられます。
 
-## スケジューラー v1.5.0 プレビュー
+## スケジューラー v1.5.0
 
 手元の GPU で推論するには、Windows または macOS でスケジューラーを直接起動し、同じパソコンの Ollama または llama.cpp に接続します。モデルの読み込みと GPU の利用は推論エンジンが担当します。管理画面では接続中の端末、推論の待ち件数、モデルのコンテキスト長の設定を確認できます。
 
@@ -52,21 +52,31 @@ Cursor や ChatGPT（Codex）で、いつものクラウドモデルを使いな
 
 このバージョンはセルフホストに対応し、個人利用と企業内での利用は無料です。デスクトップアプリとスケジューラーの管理画面は、簡体字中国語、繁体字中国語、英語、日本語、フランス語、ロシア語、ドイツ語に対応しています。テーマは「ライト」「ダーク」「システム設定」から選べます。
 
-デスクトップアプリは使用する PC に合わせて、スケジューラーのイメージは Docker ホストのアーキテクチャに合わせて選びます。ダウンロード後、各ファイルのハッシュ値を [SHA256SUMS](SHA256SUMS) と照合してください。
+開発用の各パソコンにデスクトップ版 v1.4.0 をインストールし、モデルを実行するマシンに合わせてスケジューラー v1.5.0 を 1 つ選びます。複数のパソコンから同じスケジューラーを利用できます。ダウンロード後、[SHA256SUMS](SHA256SUMS) と照合してください。
 
-| プラットフォーム | v1.4.0 のダウンロード |
-|---|---|
-| macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
-| Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
-| Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz) |
-| Linux Docker · ARM64 | [Agent-Bridge-Scheduler-1.4.0-linux-arm64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-Scheduler-1.4.0-linux-arm64.tar.gz) |
+| 種類 | プラットフォーム | ダウンロード |
+|---|---|---|
+| デスクトップ版 | macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
+| デスクトップ版 | Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
+| スケジューラー | macOS · Apple Silicon / Intel | [Agent-Bridge-Scheduler-1.5.0-mac-universal.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-mac-universal.zip) |
+| スケジューラー | Windows · x64 | [Agent-Bridge-Scheduler-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-win-x64.zip) |
+| スケジューラー | Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz) |
+| スケジューラー | Linux Docker · ARM64 | [Agent-Bridge-Scheduler-1.5.0-linux-arm64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-arm64.tar.gz) |
 
 ### スケジューラーを起動する
+
+#### Windows · macOS
+
+1. ローカルモデルを用意し、Ollama（既定のポートは `11434`）または llama.cpp の `llama-server`（既定のポートは `8080`）を起動します。
+2. スケジューラーの ZIP をすべて展開します。Windows では `Agent-Bridge-Scheduler.exe`、macOS では `Start.command` をダブルクリックし、ターミナルを開いたままにします。
+3. ターミナルに表示された `Admin token` で[管理画面](http://127.0.0.1:18420/)にログインします。推論エンジンを選び、一覧を更新してモデルを選択し、保存します。「端末を追加」で開発用パソコンごとにトークンを発行します。
+
+#### Linux · Docker
 
 このリポジトリをダウンロードまたはクローンし、イメージの圧縮ファイルを [docker-compose.yml](docker-compose.yml) と [.env.example](.env.example) があるディレクトリに置きます。以下のコマンドは Linux x86-64 で、`--wait` に対応した Docker Compose v2 を使用する場合の例です。ARM64 では、イメージのファイル名の `amd64` を `arm64` に置き換え、起動前に `.env` の `SCHEDULER_ARCH` を `arm64` に設定してください。
 
 ```sh
-docker load -i Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz
+docker load -i Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz
 test -e .env || cp .env.example .env
 chmod 600 .env
 docker compose up -d --wait
@@ -75,7 +85,7 @@ docker compose exec scheduler scheduler admin-token
 
 Docker ホストで[スケジューラーの管理画面](http://127.0.0.1:18420/)を開き、ターミナルに表示された管理者トークンでログインします。PC ごとに個別のデバイストークンを発行してください。初期設定ではホスト自身からのみアクセスできます。ほかの PC から接続するには、`.env` に `LISTEN_IP` と `PUBLIC_URL` を設定し、`docker compose up -d --wait` を再実行します。管理画面でもクライアントの接続先を同じアドレスに更新してください。
 
-既定の `BACKEND=mock` で一連の動作を確認できます。実際に推論を行うには、モデルの重みと推論サービスを用意します。タスクの受付を停止し、実行中の推論が終わるのを待ちます。llama への直接接続（`llama_direct`）または Qwen4 MCP（`qwen4_mcp`）を選び、`BACKEND_URL` と `MODEL` を設定してください。設定を適用したらタスクの受付を再開します。[スケジューラーの導入ガイド（簡体字中国語）](docs/DEPLOY.md)
+既定の `BACKEND=mock` で一連の動作を確認できます。モデルを接続するには、タスクの受付を停止し、実行中の推論が終わるのを待ちます。`.env` の `BACKEND` に `ollama`、`llama_direct`、`qwen4_mcp` のいずれかを設定し、コンテナから接続できる `BACKEND_URL` と実際の `MODEL` を指定します。`docker compose up -d --wait` を再実行し、接続を確認してから受付を再開してください。 [スケジューラーの導入ガイド（簡体字中国語）](docs/DEPLOY.md)
 
 ### コーディングアシスタントを接続する
 
@@ -88,7 +98,7 @@ Docker ホストで[スケジューラーの管理画面](http://127.0.0.1:18420
 
 - **キュー。** キューの状態はメモリ上に保持されます。スケジューラーの再起動後は、依頼元のアシスタントが既存の結果を確認して、再度依頼するかどうかを決めます。
 - **ファイルとテスト。** デスクトップアプリは許可されたプロジェクトのうち明示的に選択した内容だけを読み取り、手元の PC に登録されたプリセットに従ってテストを実行します。選択した内容とテスト結果の要約は、スケジューラーと設定済みの推論サービスに送信されます。
-- **ウェブ検索。** スケジューラーは別途設定した検索用 MCP サービスにクエリを転送します。有効にする場合は、外部の検索サービスに送ってよいキーワードと URL だけを使用してください。
+- **ウェブ検索。** 検索を有効にすると、選択した検索エンジンまたは外部 MCP サーバーにクエリが送信されます。外部に送信してよいキーワードと URL だけを使用してください。
 - **ログ。** デスクトップのテストログとスケジューラーの診断ログは、それぞれ最長 7 日間、最大 512 MiB まで保存されます。タスクの記録、テストの証跡、設定にはそれぞれ別の保存ルールが適用されます。
 
 ## モデルの利用条件とライセンス

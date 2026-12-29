@@ -4,7 +4,7 @@
 
 在 Cursor 或 ChatGPT（Codex）中继续使用你选定的云端模型，让本地大模型在同一段对话里参与开发。Agent Bridge 通过本机 MCP 服务连接两者，你无需切换模型，也无需为本地模型另开聊天窗口。
 
-[下载 v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [使用许可](LICENSE) · [问题反馈](https://github.com/QuattroRunner/agentbridge/issues)
+[调度器 v1.5.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [桌面端 v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [使用许可](LICENSE) · [问题反馈](https://github.com/QuattroRunner/agentbridge/issues)
 
 ![桌面端概览，显示 Cursor 和 Codex 通过本机 MCP 连接调度器和 Ollama](docs/images/overview-zh-CN.png)
 
@@ -29,7 +29,7 @@
 
 **多个项目可以共用一个推理服务。** 调度器对来自不同项目和电脑的本地推理请求排队，每次处理一个请求。Mac 上的项目运行本机测试时，调度器可让本地模型为 Windows 上的另一个项目复核代码。两个云端会话都可以继续各自的工作。
 
-## 调度器 v1.5.0 预览
+## 调度器 v1.5.0
 
 想用自己电脑的显卡推理，可以在 Windows 或 macOS 上直接运行调度器，连接本机的 Ollama 或 llama.cpp。推理引擎负责加载模型和调用 GPU。管理页可以查看哪些设备在线、还有几轮推理在排队，以及当前模型的上下文长度。
 
@@ -52,21 +52,31 @@
 
 本版本可自行部署，供个人及企业内部免费使用。桌面端和调度管理页支持简体中文、繁体中文、英语、日语、法语、俄语和德语，主题可选浅色、深色或跟随系统。
 
-按电脑平台选择桌面端，按 Docker 主机架构选择调度镜像。下载后核对 [SHA256SUMS](SHA256SUMS)。
+每台开发电脑安装桌面端 v1.4.0。在运行模型的电脑上选择一种调度器 v1.5.0。多台电脑可共用一个调度器。下载后核对 [SHA256SUMS](SHA256SUMS)。
 
-| 平台 | v1.4.0 下载 |
-|---|---|
-| macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
-| Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
-| Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz) |
-| Linux Docker · ARM64 | [Agent-Bridge-Scheduler-1.4.0-linux-arm64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-Scheduler-1.4.0-linux-arm64.tar.gz) |
+| 组件 | 平台 | 下载 |
+|---|---|---|
+| 桌面端 | macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
+| 桌面端 | Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
+| 调度器 | macOS · Apple Silicon / Intel | [Agent-Bridge-Scheduler-1.5.0-mac-universal.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-mac-universal.zip) |
+| 调度器 | Windows · x64 | [Agent-Bridge-Scheduler-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-win-x64.zip) |
+| 调度器 | Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz) |
+| 调度器 | Linux Docker · ARM64 | [Agent-Bridge-Scheduler-1.5.0-linux-arm64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-arm64.tar.gz) |
 
 ### 启动调度器
+
+#### Windows · macOS
+
+1. 在本机启动 Ollama（默认端口 `11434`）或 llama.cpp 的 `llama-server`（默认端口 `8080`），准备好本地模型。
+2. 完整解压调度器 ZIP。Windows 双击 `Agent-Bridge-Scheduler.exe`，macOS 双击 `Start.command`。保持终端窗口打开。
+3. 用终端显示的 `Admin token` 登录[调度管理页](http://127.0.0.1:18420/)。选择推理引擎，刷新模型列表，选择并保存模型。点击「添加设备」，为每台开发电脑单独签发设备 Token。
+
+#### Linux · Docker
 
 下载或克隆本仓库，将镜像压缩包放到 [docker-compose.yml](docker-compose.yml) 和 [.env.example](.env.example) 所在目录。以下命令适用于 Linux x86-64 和支持 `--wait` 的 Docker Compose v2。ARM64 用户请将镜像文件名中的 `amd64` 换为 `arm64`，并在启动前将 `.env` 中的 `SCHEDULER_ARCH` 设为 `arm64`。
 
 ```sh
-docker load -i Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz
+docker load -i Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz
 test -e .env || cp .env.example .env
 chmod 600 .env
 docker compose up -d --wait
@@ -75,7 +85,7 @@ docker compose exec scheduler scheduler admin-token
 
 在 Docker 主机上用终端显示的管理员 Token 登录[调度管理页](http://127.0.0.1:18420/)，为每台电脑单独签发设备 Token。默认只允许本机访问。要连接其他电脑，请在 `.env` 中设置 `LISTEN_IP` 和 `PUBLIC_URL`，重新运行 `docker compose up -d --wait`，并在管理页同步客户端访问地址。
 
-默认的 `BACKEND=mock` 用于验证流程。实际推理需要自行准备模型权重和推理服务。请先暂停接收任务，等待推理空闲。将后端设为 llama 直连（`llama_direct`）或 Qwen4 MCP（`qwen4_mcp`），填写 `BACKEND_URL` 和 `MODEL`，应用配置后恢复接收任务。[调度部署指南](docs/DEPLOY.md)
+默认的 `BACKEND=mock` 可用于验证流程。要连接模型，请先暂停收单，等待推理空闲。在 `.env` 中将 `BACKEND` 设为 `ollama`、`llama_direct` 或 `qwen4_mcp`，填写容器可达的 `BACKEND_URL` 和实际的 `MODEL`。重新运行 `docker compose up -d --wait`，确认后端可用后恢复收单。 [调度部署指南](docs/DEPLOY.md)
 
 ### 连接编程助手
 
@@ -88,7 +98,7 @@ docker compose exec scheduler scheduler admin-token
 
 - **队列。** 排队状态保存在内存中。调度器重启后，原主导助手核对已有结果，再决定是否重新派单。
 - **文件与测试。** 桌面端只读取已授权项目中明确选定的内容，按本机登记的预设执行测试。选中的内容和测试回执摘要会发送到调度器和配置的推理服务。
-- **网页查询。** 调度器将查询转发到另行配置的搜索 MCP。启用后请只发送允许公开查询的关键词和网址。
+- **网页查询。** 启用搜索后，调度器会将查询发给选定的搜索引擎或外部 MCP。请只发送可以公开查询的关键词和网址。
 - **日志。** 桌面测试日志与调度诊断日志各保留至多 7 天、512 MiB。任务记录、测试证据和配置各有独立的留存规则。
 
 ## 模型准入与许可
