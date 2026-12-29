@@ -1,5 +1,12 @@
 # 版本记录
 
+## 调度器 1.5.0 · 功能预览
+
+- Windows x64 和 macOS 通用版可直接连接本机 Ollama 或 llama.cpp。管理页支持刷新模型列表、设置上下文、调整监听端口和登录自启。[原生部署与设置预览](docs/DEPLOY.md#preview)
+- 联网设置可以分别授权主导模型和直连的本地模型。支持 DuckDuckGo、Wikipedia 和外部搜索 MCP。本地模型搜索时释放推理槽，取得结果后重新排队。
+
+当前[公开下载](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0)和仓库内的 Docker Compose 文件对应 v1.4.0。
+
 ## 1.4.0 · 首个公开发行版
 
 - 提供 macOS Apple Silicon、Windows x64 桌面端，以及 Linux amd64 和 arm64 的 Docker 调度镜像。[下载与安装](README.md)

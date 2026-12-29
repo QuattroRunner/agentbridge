@@ -6,6 +6,17 @@ Nutze in Cursor oder ChatGPT (Codex) weiterhin das Cloud-Modell deiner Wahl und 
 
 [Version 1.4.0 herunterladen](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [Lizenz](LICENSE) · [Problem melden](https://github.com/QuattroRunner/agentbridge/issues)
 
+![Desktop-Übersicht mit Cursor und Codex, die über den lokalen MCP-Server mit dem Scheduler und Ollama verbunden sind](docs/images/overview-de.png)
+
+*Desktop-App v1.4.0 · Die Screenshots zeigen Beispieldaten für Projekte, Geräte und Aufgaben.*
+
+<details>
+<summary>Agentenzugriff und Projektberechtigungen anzeigen</summary>
+
+![Projekte für ChatGPT (Codex) freigeben und die MCP-Anleitung erstellen](docs/images/access-de.png)
+
+</details>
+
 ## Das Cloud-Modell koordiniert, das lokale Modell entwickelt mit
 
 Das Cloud-Modell analysiert die Anforderungen, teilt die Arbeit auf und legt die Abnahmekriterien fest. Es kann Teile des Entwurfs, Berechnungen oder Code-Reviews an das lokale Modell delegieren und parallel an anderen Aufgaben weiterarbeiten. Das lokale Modell erhält nur den Kontext, den es für seine Aufgabe braucht. Seine Schlussfolgerungen und Testnachweise kommen in den ursprünglichen Chat zurück. So vermeidest du wiederholte Eingaben und kannst Cloud-Tokens sparen. Das Cloud-Modell prüft die Ergebnisse anhand der ursprünglichen Projektziele, korrigiert Missverständnisse und führt die Beiträge zusammen.
@@ -17,6 +28,25 @@ Angenommen, ein Download-Manager soll **unterbrochene Downloads fortsetzen** kö
 3. **Ergebnisse im selben Chat prüfen.** Das lokale Modell übermittelt seine Vorschläge und Testnachweise über eine Schnittstelle mit reinem Lesezugriff. Das Cloud-Modell überprüft Dateigröße und Inhalt, entscheidet über Codeänderungen und weitere Tests und integriert die geprüften Änderungen ins Projekt.
 
 **Mehrere Projekte können denselben Inferenzdienst nutzen.** Der Scheduler reiht lokale Inferenzanfragen aus unterschiedlichen Projekten und von verschiedenen Rechnern in eine Warteschlange ein und verarbeitet sie nacheinander. Während auf einem Mac lokale Tests laufen, kann das lokale Modell den Code eines anderen Projekts auf einem Windows-PC prüfen. Die beiden Cloud-Assistenten können in ihren jeweiligen Sitzungen weiterarbeiten.
+
+## Vorschau auf den Scheduler v1.5.0
+
+Um die GPU deines Rechners zu nutzen, starte den Scheduler direkt unter Windows oder macOS und verbinde ihn mit Ollama oder llama.cpp auf demselben Rechner. Die Inferenz-Engine lädt das Modell und steuert die GPU-Beschleunigung. Im Dashboard siehst du die verbundenen Geräte, die Zahl der wartenden Anfragen und die eingestellte Kontextlänge.
+
+![Der Scheduler verarbeitet eine Anfrage mit Ollama. Zwei Geräte sind online, zwei weitere Anfragen warten](docs/images/scheduler-de.png)
+
+<details>
+<summary>Dienst und Websuche konfigurieren</summary>
+
+Der native Scheduler lauscht standardmäßig auf `127.0.0.1:18420` und kann bei der Anmeldung starten. Starte ihn nach einer Änderung der Adresse oder des Ports neu und aktualisiere die URL in der Desktop-App. Bei Docker legst du Ports und Neustartverhalten in Compose fest.
+
+![Einstellungen für die Bindeadresse, den Port und den Start bei der Anmeldung](docs/images/service-de.png)
+
+Du kannst die Suche für das leitende Modell und das direkt angebundene lokale Modell getrennt freigeben. Bei einer Neuinstallation sind beide Optionen deaktiviert. Wähle DuckDuckGo, Wikipedia oder einen eingerichteten MCP-Suchdienst und begrenze die Zahl der Suchanfragen pro Aufgabe für das lokale Modell. Lade MCP neu, wenn du den Zugriff des leitenden Modells änderst.
+
+![Beispiel mit beiden Suchberechtigungen und höchstens zwei Anfragen an DuckDuckGo pro Aufgabe für das lokale Modell](docs/images/search-de.png)
+
+</details>
 
 ## Download und Installation
 

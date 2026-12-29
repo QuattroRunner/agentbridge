@@ -6,6 +6,17 @@
 
 [下载 v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [使用许可](LICENSE) · [问题反馈](https://github.com/QuattroRunner/agentbridge/issues)
 
+![桌面端概览，显示 Cursor 和 Codex 通过本机 MCP 连接调度器和 Ollama](docs/images/overview-zh-CN.png)
+
+*桌面端 v1.4.0 · 截图中的项目、设备和任务均为演示数据。*
+
+<details>
+<summary>查看 Agent 接入与项目授权</summary>
+
+![为 ChatGPT（Codex）选择允许访问的项目并生成 MCP 接入文档](docs/images/access-zh-CN.png)
+
+</details>
+
 ## 云端主导，本地模型参与开发
 
 云端模型负责理解需求、拆分工作和确定验收标准。它可以把部分设计、推算或代码复核交给本地模型，同时继续推进其他工作。每次委派只传递任务所需的上下文，结论和测试证据直接返回原对话，有助于减少重复输入，节省部分云端 Token。云端模型按最初的项目目标验收和整合结果，及时纠正理解偏差。
@@ -17,6 +28,25 @@
 3. **回到原对话验收。** 本地模型通过只读接口返回建议和证据。云端模型核对文件长度和内容，决定如何修改代码、是否需要补测，再将通过验证的改动整合进项目。
 
 **多个项目可以共用一个推理服务。** 调度器对来自不同项目和电脑的本地推理请求排队，每次处理一个请求。Mac 上的项目运行本机测试时，调度器可让本地模型为 Windows 上的另一个项目复核代码。两个云端会话都可以继续各自的工作。
+
+## 调度器 v1.5.0 预览
+
+想用自己电脑的显卡推理，可以在 Windows 或 macOS 上直接运行调度器，连接本机的 Ollama 或 llama.cpp。推理引擎负责加载模型和调用 GPU。管理页可以查看哪些设备在线、还有几轮推理在排队，以及当前模型的上下文长度。
+
+![调度器正在通过 Ollama 推理，两台设备在线，另有两轮推理等待执行](docs/images/scheduler-zh-CN.png)
+
+<details>
+<summary>查看服务和联网设置</summary>
+
+原生调度器默认只在本机 `127.0.0.1:18420` 监听。可设置登录自启。更改地址或端口后，重启调度器并更新桌面端的调度地址。Docker 版通过 Compose 配置端口和重启策略。
+
+![服务设置中的监听地址、端口和登录自启选项](docs/images/service-zh-CN.png)
+
+主导模型与直连的本地模型有独立的搜索开关。全新安装默认关闭。启用后可选 DuckDuckGo、Wikipedia 或已配置的搜索 MCP。可以为本地模型设置每单搜索上限。修改主导模型权限后请重载 MCP。
+
+![联网设置示例，已开启两种搜索权限，选用 DuckDuckGo，每单最多搜索两次](docs/images/search-zh-CN.png)
+
+</details>
 
 ## 下载与安装
 

@@ -1,4 +1,4 @@
-# Only these distribution documents and deployment examples belong in Git.
+# Only distribution documents, UI screenshots and deployment examples belong in Git.
 # Attach files in ReleaseAssets to the matching GitHub Release.
 *
 !/.gitignore
@@ -17,6 +17,12 @@
 !/.env.example
 !/SHA256SUMS
 !/docs/
+!/docs/images/
+!/docs/images/overview-*.png
+!/docs/images/access-*.png
+!/docs/images/scheduler-*.png
+!/docs/images/service-*.png
+!/docs/images/search-*.png
 !/docs/INSTALL.md
 !/docs/MCP.md
 !/docs/DEPLOY.md

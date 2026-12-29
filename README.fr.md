@@ -6,6 +6,17 @@ Dans Cursor ou ChatGPT (Codex), gardez le modèle cloud de votre choix et faites
 
 [Télécharger la version 1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [Licence](LICENSE) · [Signaler un problème](https://github.com/QuattroRunner/agentbridge/issues)
 
+![Vue d’ensemble de l’application avec Cursor et Codex reliés au planificateur et à Ollama via le serveur MCP local](docs/images/overview-fr.png)
+
+*Application de bureau v1.4.0 · Les projets, appareils et tâches des captures d’écran sont fictifs.*
+
+<details>
+<summary>Voir les accès des agents et les autorisations par projet</summary>
+
+![Sélection des projets accessibles à ChatGPT (Codex) avant de générer les instructions de configuration MCP](docs/images/access-fr.png)
+
+</details>
+
 ## Le modèle cloud pilote le développement avec l’aide du modèle local
 
 Le modèle cloud analyse les besoins, répartit le travail et définit les critères d’acceptation. Il peut confier une partie de la conception, des calculs ou de la revue de code au modèle local et avancer en parallèle sur d’autres tâches. Seul le contexte utile à la tâche est transmis. Les conclusions et les résultats des tests reviennent dans la conversation d’origine. Vous évitez ainsi de répéter certaines informations, ce qui peut réduire la consommation de tokens dans le cloud. Le modèle cloud vérifie les résultats au regard des objectifs initiaux du projet, corrige les éventuels malentendus et intègre les contributions retenues.
@@ -17,6 +28,25 @@ Prenons l’exemple d’une nouvelle fonctionnalité qui permet de **reprendre u
 3. **Valider dans la conversation d’origine.** Le modèle local renvoie ses recommandations et les éléments qui les étayent via une interface en lecture seule. Le modèle cloud vérifie la taille et le contenu du fichier, détermine les corrections et les tests complémentaires nécessaires, puis intègre les modifications validées au projet.
 
 **Plusieurs projets peuvent partager un même service d’inférence.** Le planificateur met en file d’attente les requêtes d’inférence locale des différents projets et ordinateurs, puis les traite une par une. Pendant qu’un Mac exécute des tests pour un projet, le modèle local peut relire le code d’un autre projet sur un poste Windows. Les deux assistants cloud peuvent poursuivre leur travail dans leurs conversations respectives.
+
+## Aperçu du planificateur v1.5.0
+
+Pour utiliser le GPU de votre ordinateur, lancez le planificateur directement sous Windows ou macOS et connectez-le à Ollama ou à llama.cpp sur la même machine. Le moteur d’inférence charge le modèle et gère l’accélération GPU. Le tableau de bord indique les appareils connectés, le nombre de requêtes en attente et la taille de contexte configurée.
+
+![Inférence en cours avec Ollama, deux appareils connectés et deux requêtes en attente](docs/images/scheduler-fr.png)
+
+<details>
+<summary>Voir les paramètres du service et de la recherche web</summary>
+
+Par défaut, le planificateur natif écoute sur `127.0.0.1:18420`. Vous pouvez le lancer à l’ouverture de session. Après un changement d’adresse ou de port, redémarrez-le et mettez à jour l’URL dans l’application de bureau. Avec Docker, réglez les ports et la politique de redémarrage dans Compose.
+
+![Adresse et port d’écoute du service et option de démarrage à l’ouverture de session](docs/images/service-fr.png)
+
+Vous pouvez autoriser la recherche séparément pour le modèle pilote et le modèle local connecté directement. Les deux options sont désactivées à la première installation. Choisissez DuckDuckGo, Wikipédia ou un serveur MCP de recherche déjà configuré. Limitez le nombre de recherches par tâche du modèle local. Rechargez MCP après toute modification des droits du modèle pilote.
+
+![Exemple avec les deux autorisations activées et deux recherches par tâche au maximum sur DuckDuckGo pour le modèle local](docs/images/search-fr.png)
+
+</details>
 
 ## Téléchargement et installation
 

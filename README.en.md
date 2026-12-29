@@ -6,6 +6,17 @@ Keep using your chosen cloud model in Cursor or ChatGPT (Codex) and bring a loca
 
 [Download v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [License](LICENSE) · [Issues](https://github.com/QuattroRunner/agentbridge/issues)
 
+![Desktop overview showing Cursor and Codex connected to the scheduler and Ollama through local MCP](docs/images/overview-en.png)
+
+*Desktop v1.4.0 · All screenshots use sample projects, devices and tasks.*
+
+<details>
+<summary>View agent access and project permissions</summary>
+
+![Choosing which projects ChatGPT (Codex) can access before generating the MCP setup guide](docs/images/access-en.png)
+
+</details>
+
 ## How cloud and local models build features together
 
 The cloud model leads the project. It clarifies requirements, breaks down the work and sets acceptance criteria. While it works on one part of a feature, it can ask a local model to design another part, check calculations or review code. Passing along only the relevant context and bringing the findings and test evidence back to the original chat can reduce repeated input and save cloud tokens. The cloud model checks the results against the original goal and resolves any misunderstandings before integrating the changes.
@@ -17,6 +28,25 @@ Consider adding **resumable downloads** to an application.
 3. **Review in the original chat.** The local model returns recommendations and evidence through a read-only interface. The cloud model checks the file size and contents, decides what to change and whether to run more tests, and integrates the verified changes.
 
 **Multiple projects can share one inference server.** The scheduler queues local inference requests across projects and computers, processing one request at a time. While a Mac runs a test for one project, the local model can review code for another project on Windows. Both cloud agents can keep working in their own conversations.
+
+## Scheduler v1.5.0 preview
+
+To use your computer’s GPU, run the scheduler directly on Windows or macOS and connect it to Ollama or llama.cpp on the same machine. The inference engine loads the model and handles GPU acceleration. The dashboard shows connected devices, queued requests and the model’s context setting.
+
+![Scheduler running one inference request on Ollama with two devices online and two more requests queued](docs/images/scheduler-en.png)
+
+<details>
+<summary>View service and web search settings</summary>
+
+The native scheduler listens on `127.0.0.1:18420` by default and can start at login. After changing the address or port, restart it and update the URL in the desktop app. For Docker, configure ports and the restart policy in Compose.
+
+![Service settings for the listening address, port and launch at login](docs/images/service-en.png)
+
+The lead model and the directly connected local model have separate search permissions. Both default to off on a fresh install. Choose DuckDuckGo, Wikipedia or a configured search MCP server and set a per-task search limit for the local model. Reload MCP after changing the lead model’s access.
+
+![Web search example with both permissions enabled, DuckDuckGo selected and a limit of two local searches per task](docs/images/search-en.png)
+
+</details>
 
 ## Download and install
 

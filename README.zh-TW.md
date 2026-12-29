@@ -6,6 +6,17 @@
 
 [下載 v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [使用授權](LICENSE) · [回報問題](https://github.com/QuattroRunner/agentbridge/issues)
 
+![桌面版總覽，顯示 Cursor 和 Codex 透過本機 MCP 連接排程器與 Ollama](docs/images/overview-zh-TW.png)
+
+*桌面版 v1.4.0 · 螢幕截圖中的專案、裝置與任務皆為示範資料。*
+
+<details>
+<summary>查看 Agent 接入與專案授權</summary>
+
+![選擇 ChatGPT（Codex）可存取的專案並產生 MCP 接入文件](docs/images/access-zh-TW.png)
+
+</details>
+
 ## 由雲端模型主導，與本機模型協作開發
 
 雲端模型負責釐清需求、拆分工作並訂定驗收標準。它可以把部分設計、推算或程式碼審查工作交給本機模型，同時繼續處理其他任務。只傳送任務所需的上下文，再將結論和測試佐證帶回原本的對話，有助於減少重複輸入，節省部分雲端模型的 Token 用量。雲端模型依照專案最初的目標驗收並整合成果，及早發現並修正理解上的落差。
@@ -17,6 +28,25 @@
 3. **在原本的對話中驗收。** 本機模型透過唯讀介面傳回建議和佐證。雲端模型核對檔案大小與內容，決定如何修改程式碼、是否需要追加測試，再將通過驗證的變更整合到專案中。
 
 **多個專案可以共用同一套推論服務。** 排程器會將不同專案與電腦送出的本機推論請求排入佇列，每次處理一筆。當 Mac 上的專案正在執行本機測試時，排程器可以讓本機模型為 Windows 上的另一個專案審查程式碼。兩個雲端對話都能繼續各自的工作。
+
+## 排程器 v1.5.0 預覽
+
+若想用自己電腦的顯示卡進行推論，可以在 Windows 或 macOS 上直接執行排程器，連接本機的 Ollama 或 llama.cpp。推論引擎負責載入模型與使用 GPU。管理頁面會顯示上線的裝置、等候推論的輪數，以及目前模型的上下文長度。
+
+![排程器正透過 Ollama 進行推論，兩台裝置上線，另有兩輪推論等候執行](docs/images/scheduler-zh-TW.png)
+
+<details>
+<summary>查看服務與連網設定</summary>
+
+原生排程器預設僅在本機 `127.0.0.1:18420` 監聽，可設定登入時自動啟動。變更位址或連接埠後，請重新啟動排程器並更新桌面版的排程器位址。Docker 版透過 Compose 設定連接埠與重新啟動原則。
+
+![服務設定中的監聽位址、連接埠與登入時自動啟動選項](docs/images/service-zh-TW.png)
+
+主導模型和直接連線的本機模型各有獨立的搜尋權限。首次安裝時預設關閉。可選用 DuckDuckGo、Wikipedia 或已設定的搜尋 MCP，也能限制本機模型每筆任務的搜尋次數。變更主導模型的權限後，請重新載入 MCP。
+
+![連網設定範例，兩項搜尋權限皆已開啟，使用 DuckDuckGo，每筆任務最多搜尋兩次](docs/images/search-zh-TW.png)
+
+</details>
 
 ## 下載與安裝
 
