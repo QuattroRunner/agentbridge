@@ -4,11 +4,11 @@
 
 在 Cursor 或 ChatGPT（Codex）裡，你可以繼續使用原先選定的雲端模型，讓本機大型語言模型在同一段對話中參與開發。Agent Bridge 透過本機的 MCP 服務串接兩者，省去切換模型或另外開啟聊天視窗的步驟。
 
-[排程器 v1.5.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [桌面版 v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [使用授權](LICENSE) · [回報問題](https://github.com/QuattroRunner/agentbridge/issues)
+[下載桌面版與排程器 v1.5.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [SHA-256](SHA256SUMS) · [使用授權](LICENSE) · [回報問題](https://github.com/QuattroRunner/agentbridge/issues)
 
 ![桌面版總覽，顯示 Cursor 和 Codex 透過本機 MCP 連接排程器與 Ollama](docs/images/overview-zh-TW.png)
 
-*桌面版 v1.4.0 · 螢幕截圖中的專案、裝置與任務皆為示範資料。*
+*螢幕截圖中的專案、裝置與任務皆為示範資料。*
 
 <details>
 <summary>查看 Agent 接入與專案授權</summary>
@@ -52,12 +52,12 @@
 
 本版本可自行部署，供個人及企業內部免費使用。桌面應用程式與排程管理頁面支援簡體中文、繁體中文、英文、日文、法文、俄文和德文，可選擇淺色、深色或跟隨系統的佈景主題。
 
-每台開發電腦安裝桌面版 v1.4.0。在執行模型的電腦上選擇一種排程器 v1.5.0。多台電腦可共用一個排程器。下載後請比對 [SHA256SUMS](SHA256SUMS)。
+每台開發電腦安裝桌面版 v1.5.0。在執行模型的電腦上選擇一種排程器 v1.5.0。多台電腦可共用一個排程器。下載後請比對 [SHA256SUMS](SHA256SUMS)。
 
 | 元件 | 平台 | 下載 |
 |---|---|---|
-| 桌面版 | macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
-| 桌面版 | Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
+| 桌面版 | macOS · Apple Silicon | [Agent-Bridge-1.5.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-1.5.0-mac-arm64.dmg) |
+| 桌面版 | Windows · x64 | [Agent-Bridge-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-1.5.0-win-x64.zip) |
 | 排程器 | macOS · Apple Silicon / Intel | [Agent-Bridge-Scheduler-1.5.0-mac-universal.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-mac-universal.zip) |
 | 排程器 | Windows · x64 | [Agent-Bridge-Scheduler-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-win-x64.zip) |
 | 排程器 | Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz) |

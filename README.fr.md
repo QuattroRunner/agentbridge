@@ -4,11 +4,11 @@
 
 Dans Cursor ou ChatGPT (Codex), gardez le modèle cloud de votre choix et faites participer un modèle de langage local (LLM) au développement dans la même conversation. Agent Bridge relie les deux modèles grâce à un service MCP sur votre ordinateur. Vous pouvez ainsi travailler avec les deux sans changer de modèle ni ouvrir une deuxième fenêtre de discussion.
 
-[Planificateur v1.5.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [Application de bureau v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [Licence](LICENSE) · [Signaler un problème](https://github.com/QuattroRunner/agentbridge/issues)
+[Télécharger l’application et le planificateur v1.5.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [SHA-256](SHA256SUMS) · [Licence](LICENSE) · [Signaler un problème](https://github.com/QuattroRunner/agentbridge/issues)
 
 ![Vue d’ensemble de l’application avec Cursor et Codex reliés au planificateur et à Ollama via le serveur MCP local](docs/images/overview-fr.png)
 
-*Application de bureau v1.4.0 · Les projets, appareils et tâches des captures d’écran sont fictifs.*
+*Les projets, appareils et tâches des captures d’écran sont fictifs.*
 
 <details>
 <summary>Voir les accès des agents et les autorisations par projet</summary>
@@ -52,12 +52,12 @@ Vous pouvez autoriser la recherche séparément pour le modèle pilote et le mod
 
 Vous pouvez héberger cette version vous-même et l’utiliser gratuitement à titre personnel ou en interne dans votre entreprise. L’application de bureau et la console d’administration du planificateur sont disponibles en chinois simplifié, chinois traditionnel, anglais, japonais, français, russe et allemand. Vous pouvez choisir le thème clair, le thème sombre ou celui du système.
 
-Installez l’application de bureau v1.4.0 sur chaque poste de développement. Choisissez une seule version du planificateur v1.5.0 pour la machine qui exécute le modèle. Plusieurs postes peuvent la partager. Vérifiez les fichiers avec [SHA256SUMS](SHA256SUMS).
+Installez l’application de bureau v1.5.0 sur chaque poste de développement. Choisissez une seule version du planificateur v1.5.0 pour la machine qui exécute le modèle. Plusieurs postes peuvent la partager. Vérifiez les fichiers avec [SHA256SUMS](SHA256SUMS).
 
 | Composant | Plateforme | Téléchargement |
 |---|---|---|
-| Application de bureau | macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
-| Application de bureau | Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
+| Application de bureau | macOS · Apple Silicon | [Agent-Bridge-1.5.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-1.5.0-mac-arm64.dmg) |
+| Application de bureau | Windows · x64 | [Agent-Bridge-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-1.5.0-win-x64.zip) |
 | Planificateur | macOS · Apple Silicon / Intel | [Agent-Bridge-Scheduler-1.5.0-mac-universal.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-mac-universal.zip) |
 | Planificateur | Windows · x64 | [Agent-Bridge-Scheduler-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-win-x64.zip) |
 | Planificateur | Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz) |

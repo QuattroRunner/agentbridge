@@ -4,11 +4,11 @@
 
 Keep using your chosen cloud model in Cursor or ChatGPT (Codex) and bring a local LLM into the same development workflow. Agent Bridge connects them through an MCP server on your computer. You can delegate work and review the results in the same chat, without switching models or opening a second window.
 
-[Scheduler v1.5.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [Desktop v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [License](LICENSE) · [Issues](https://github.com/QuattroRunner/agentbridge/issues)
+[Download Desktop and Scheduler v1.5.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [SHA-256](SHA256SUMS) · [License](LICENSE) · [Issues](https://github.com/QuattroRunner/agentbridge/issues)
 
 ![Desktop overview showing Cursor and Codex connected to the scheduler and Ollama through local MCP](docs/images/overview-en.png)
 
-*Desktop v1.4.0 · All screenshots use sample projects, devices and tasks.*
+*All screenshots use sample projects, devices and tasks.*
 
 <details>
 <summary>View agent access and project permissions</summary>
@@ -52,12 +52,12 @@ The lead model and the directly connected local model have separate search permi
 
 You can self-host this release free of charge for personal and internal business use. The desktop app and scheduler dashboard support Simplified Chinese, Traditional Chinese, English, Japanese, French, Russian and German. Choose light mode, dark mode or the system theme.
 
-Install Desktop v1.4.0 on each development computer. Choose one Scheduler v1.5.0 package for the machine running the model. Multiple computers can share that scheduler. Verify downloads against [SHA256SUMS](SHA256SUMS).
+Install Desktop v1.5.0 on each development computer. Choose one Scheduler v1.5.0 package for the machine running the model. Multiple computers can share that scheduler. Verify downloads against [SHA256SUMS](SHA256SUMS).
 
 | Component | Platform | Download |
 |---|---|---|
-| Desktop | macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
-| Desktop | Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
+| Desktop | macOS · Apple Silicon | [Agent-Bridge-1.5.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-1.5.0-mac-arm64.dmg) |
+| Desktop | Windows · x64 | [Agent-Bridge-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-1.5.0-win-x64.zip) |
 | Scheduler | macOS · Apple Silicon / Intel | [Agent-Bridge-Scheduler-1.5.0-mac-universal.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-mac-universal.zip) |
 | Scheduler | Windows · x64 | [Agent-Bridge-Scheduler-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-win-x64.zip) |
 | Scheduler | Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz) |

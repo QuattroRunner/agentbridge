@@ -4,11 +4,11 @@
 
 Продолжайте работать с выбранной облачной моделью в Cursor или ChatGPT (Codex) и подключите к разработке локальную языковую модель (LLM) в том же чате. Agent Bridge связывает обе модели через локальный MCP-сервер. Переключать модель или открывать второй чат не нужно.
 
-[Планировщик v1.5.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [Приложение v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [Лицензия](LICENSE) · [Обратная связь](https://github.com/QuattroRunner/agentbridge/issues)
+[Скачать приложение и планировщик v1.5.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [SHA-256](SHA256SUMS) · [Лицензия](LICENSE) · [Обратная связь](https://github.com/QuattroRunner/agentbridge/issues)
 
 ![Обзор приложения с подключением Cursor и Codex к планировщику и Ollama через локальный сервер MCP](docs/images/overview-ru.png)
 
-*Приложение v1.4.0 · На снимках экрана показаны вымышленные проекты, устройства и задачи.*
+*На снимках экрана показаны вымышленные проекты, устройства и задачи.*
 
 <details>
 <summary>Посмотреть настройки доступа агентов к проектам</summary>
@@ -52,12 +52,12 @@
 
 Эту версию можно развернуть на собственной инфраструктуре и бесплатно использовать в личных целях и внутри компании. В настольном приложении и панели управления планировщиком доступны семь вариантов локализации — упрощённый китайский, традиционный китайский, английский, японский, французский, русский и немецкий. Можно выбрать светлую или тёмную тему либо использовать настройки системы.
 
-Установите приложение v1.4.0 на каждом компьютере для разработки. Выберите одну сборку планировщика v1.5.0 для машины, на которой работает модель. Один планировщик могут использовать несколько компьютеров. Сверьте контрольные суммы с [SHA256SUMS](SHA256SUMS).
+Установите приложение v1.5.0 на каждом компьютере для разработки. Выберите одну сборку планировщика v1.5.0 для машины, на которой работает модель. Один планировщик могут использовать несколько компьютеров. Сверьте контрольные суммы с [SHA256SUMS](SHA256SUMS).
 
 | Компонент | Платформа | Скачать |
 |---|---|---|
-| Приложение | macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
-| Приложение | Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
+| Приложение | macOS · Apple Silicon | [Agent-Bridge-1.5.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-1.5.0-mac-arm64.dmg) |
+| Приложение | Windows · x64 | [Agent-Bridge-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-1.5.0-win-x64.zip) |
 | Планировщик | macOS · Apple Silicon / Intel | [Agent-Bridge-Scheduler-1.5.0-mac-universal.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-mac-universal.zip) |
 | Планировщик | Windows · x64 | [Agent-Bridge-Scheduler-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-win-x64.zip) |
 | Планировщик | Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz) |

@@ -1,12 +1,13 @@
 # 版本记录
 
-## 调度器 1.5.0
+## 1.5.0 · 桌面端与调度器
 
-- 新增 Windows x64 和 macOS 通用版，可直接连接本机 Ollama 或 llama.cpp。管理页支持刷新模型列表、设置上下文、调整监听端口和登录自启。[原生部署与设置](docs/DEPLOY.md)
+- 桌面端提供 Windows x64 安装 ZIP 和 macOS Apple Silicon DMG。MCP 服务根据调度器选择的搜索引擎提供对应参数。选择内置引擎时，`search` 仅接收 `query` 和可选的 `limit`。[安装与升级](docs/INSTALL.md)
+- 调度器新增 Windows x64 和 macOS 通用版，可直接连接本机 Ollama 或 llama.cpp。管理页支持刷新模型列表、设置上下文、调整监听端口和登录自启。[原生部署与设置](docs/DEPLOY.md)
 - Linux amd64 和 arm64 镜像增加 Ollama 支持。Docker 用户请同时更新镜像和 Compose 文件，沿用原有 `.env` 与数据卷。[部署文件](docker-compose.yml)
 - 联网设置可以分别授权主导模型和直连的本地模型。支持 DuckDuckGo、Wikipedia 和外部搜索 MCP。本地模型搜索时释放推理槽，取得结果后重新排队。
 
-调度器 1.5.0 兼容桌面端 1.4.0。更新前请暂停收单，完成或退回在途任务。重启后由主导助手重新申报模型，按需重新派单。[下载调度器](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [桌面端与调度器校验清单](SHA256SUMS)
+调度器 1.5.0 兼容桌面端 1.4.0。更新前请暂停收单，完成或退回在途任务。重启后重载 MCP，由主导助手重新申报模型，按需重新派单。[下载桌面端和调度器](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [六个发行包的校验清单](SHA256SUMS)
 
 ## 1.4.0 · 首个公开发行版
 

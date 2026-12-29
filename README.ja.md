@@ -4,11 +4,11 @@
 
 Cursor や ChatGPT（Codex）で、いつものクラウドモデルを使いながら、同じチャットでローカル LLM にも開発を分担してもらえます。Agent Bridge が手元の PC で動く MCP サービスを通じて両者をつなぐので、モデルを切り替えたり、別のチャットを開いたりする必要はありません。
 
-[スケジューラー v1.5.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [デスクトップ版 v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [ライセンス](LICENSE) · [問題を報告](https://github.com/QuattroRunner/agentbridge/issues)
+[デスクトップ版とスケジューラー v1.5.0 をダウンロード](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [SHA-256](SHA256SUMS) · [ライセンス](LICENSE) · [問題を報告](https://github.com/QuattroRunner/agentbridge/issues)
 
 ![デスクトップ版の概要。Cursor と Codex がローカル MCP 経由でスケジューラーと Ollama に接続](docs/images/overview-ja.png)
 
-*デスクトップ版 v1.4.0 · 画面内のプロジェクト、端末、タスクはすべてサンプルです。*
+*画面内のプロジェクト、端末、タスクはすべてサンプルです。*
 
 <details>
 <summary>エージェントの接続とプロジェクトのアクセス許可を見る</summary>
@@ -52,12 +52,12 @@ Cursor や ChatGPT（Codex）で、いつものクラウドモデルを使いな
 
 このバージョンはセルフホストに対応し、個人利用と企業内での利用は無料です。デスクトップアプリとスケジューラーの管理画面は、簡体字中国語、繁体字中国語、英語、日本語、フランス語、ロシア語、ドイツ語に対応しています。テーマは「ライト」「ダーク」「システム設定」から選べます。
 
-開発用の各パソコンにデスクトップ版 v1.4.0 をインストールし、モデルを実行するマシンに合わせてスケジューラー v1.5.0 を 1 つ選びます。複数のパソコンから同じスケジューラーを利用できます。ダウンロード後、[SHA256SUMS](SHA256SUMS) と照合してください。
+開発用の各パソコンにデスクトップ版 v1.5.0 をインストールし、モデルを実行するマシンに合わせてスケジューラー v1.5.0 を 1 つ選びます。複数のパソコンから同じスケジューラーを利用できます。ダウンロード後、[SHA256SUMS](SHA256SUMS) と照合してください。
 
 | 種類 | プラットフォーム | ダウンロード |
 |---|---|---|
-| デスクトップ版 | macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
-| デスクトップ版 | Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
+| デスクトップ版 | macOS · Apple Silicon | [Agent-Bridge-1.5.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-1.5.0-mac-arm64.dmg) |
+| デスクトップ版 | Windows · x64 | [Agent-Bridge-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-1.5.0-win-x64.zip) |
 | スケジューラー | macOS · Apple Silicon / Intel | [Agent-Bridge-Scheduler-1.5.0-mac-universal.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-mac-universal.zip) |
 | スケジューラー | Windows · x64 | [Agent-Bridge-Scheduler-1.5.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-win-x64.zip) |
 | スケジューラー | Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.5.0/Agent-Bridge-Scheduler-1.5.0-linux-amd64.tar.gz) |

@@ -1,13 +1,15 @@
-# 安装和升级 Agent Bridge 桌面端 v1.4.0
+# 安装和升级 Agent Bridge 桌面端 v1.5.0
 
-**调度器 v1.5.0 配套桌面端 v1.4.0。** 已安装桌面端 v1.4.0 时，可直接[升级调度器](DEPLOY.md#upgrade)。首次使用请从[项目首页](../README.md)选择对应平台的桌面包，按下方命令计算 SHA-256，与 [SHA256SUMS](../SHA256SUMS) 核对。安装前请阅读[免费软件许可](../LICENSE)。
+推荐从 [v1.5.0 发行版](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) 下载同版本的桌面端和调度器。桌面端支持 Windows x64 和 Apple Silicon Mac，macOS 通用版调度器也能运行在 Intel Mac 上。已安装桌面端 v1.4.0 时，请按[升级步骤](#upgrade)更新。
+
+从[项目首页](../README.md)选择对应平台的桌面包，在下载目录按下方命令计算 SHA-256。将输出与 [SHA256SUMS](../SHA256SUMS) 中同名文件的校验值核对，十六进制字母忽略大小写，确认一致后再安装。安装前请阅读[免费软件许可](../LICENSE)。
 
 在每台使用编程助手的电脑上安装桌面端。用本机显卡推理时，在同一台电脑上运行原生调度器和 Ollama 或 llama.cpp。多台电脑共用一台推理主机时，只需在推理主机上运行一个调度器。[原生部署](DEPLOY.md#native) · [Docker 部署](DEPLOY.md#docker)
 
 ## macOS · Apple Silicon
 
 ```sh
-shasum -a 256 Agent-Bridge-1.4.0-mac-arm64.dmg
+shasum -a 256 Agent-Bridge-1.5.0-mac-arm64.dmg
 ```
 
 打开 DMG，将 Agent Bridge 拖到「应用程序」，从安装位置启动。此版本使用本地临时签名，尚未经过 Apple 公证。若 macOS 拦截打开，请先核对下载来源和校验值，再按 Apple 关于[打开受信任的应用](https://support.apple.com/zh-cn/102445)的指引操作。
@@ -19,7 +21,7 @@ shasum -a 256 Agent-Bridge-1.4.0-mac-arm64.dmg
 在 PowerShell 中检查文件。
 
 ```powershell
-Get-FileHash .\Agent-Bridge-1.4.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\Agent-Bridge-1.5.0-win-x64.zip -Algorithm SHA256
 ```
 
 完整解压 ZIP，双击 `Install.cmd`，选择当前用户可写的空目录或原安装目录。默认位置为 `%LOCALAPPDATA%\Programs\Agent Bridge`。安装完成后可从开始菜单启动，系统应用列表会登记 Agent Bridge。此版本未使用代码签名证书。
@@ -38,7 +40,7 @@ Get-FileHash .\Agent-Bridge-1.4.0-win-x64.zip -Algorithm SHA256
 
 | 连接 | 设置位置 | 更改后如何生效 |
 |---|---|---|
-| 桌面端连接调度器 | 原生版在「服务设置」修改监听端口，Docker 版在 `.env` 设置 `HOST_PORT` 和 `PUBLIC_URL`。默认端口 `18420` | 重启原生调度器或重新创建容器，在调度管理页核对「客户端可达的服务地址」，然后在各桌面端更新「调度地址」，重新测试并保存 |
+| 桌面端连接调度器 | 原生版在「服务设置」修改监听端口，Docker 版在 `.env` 设置 `HOST_PORT` 和 `PUBLIC_URL`。默认端口 `18420` | 重启原生调度器或重新创建容器，在调度管理页核对「客户端可达的服务地址」，然后在各桌面端更新「调度地址」，重新填写设备 Token，测试并保存 |
 | 编程助手连接桌面端 | 桌面端「设置 → 本机服务 → 监听端口」 | 填 `0` 自动选择一次，保存后固定。端口占用时可释放原端口，或手动更换端口后保存。端口或安装路径变动后重新复制接入文档并重载 MCP |
 
 ### 启动、外观与退出
@@ -49,15 +51,34 @@ Get-FileHash .\Agent-Bridge-1.4.0-win-x64.zip -Algorithm SHA256
 
 关闭面板后，应用留在菜单栏或托盘。完全退出请选「退出 Agent Bridge 并停止服务」。如需同时停止本机原生调度器，在调度器终端按 `Ctrl+C`。
 
-## 升级与卸载
+<a id="upgrade"></a>
 
-更新桌面端前先处理活动任务和本机测试，退出已连接的 MCP 客户端，停止 Bridge 服务并退出面板。升级后测试连接，按需更新过期的接入文档并重载 MCP。桌面服务或调度器重启后，用 `bridge_identify` 重新申报主导模型。
+## 从桌面端 v1.4.0 升级
 
-**macOS**　升级时用新版替换应用。卸载时先关闭登录自启动、撤销接入配置并退出程序，再移除应用。用户数据保存在 `~/Library/Application Support/AgentBridge` 和 `~/Library/Application Support/Agent Bridge`。彻底清理时核对需要保留的文件，再删除相应数据并在钥匙串中移除该应用的凭据。
+建议先[更新调度器](DEPLOY.md#upgrade)。在每台待升级的开发电脑上，处理完活动任务和本机测试，关闭已连接的 MCP 客户端，从菜单栏或托盘选择「退出 Agent Bridge 并停止服务」。保留原安装和用户数据，按上方命令核对新版桌面包。
 
-**Windows**　新包解压后运行 `Install.cmd`，选原目录更新。升级保留配置、凭据、项目和已有备份。同目录升级将旧版另存为同级 `<安装文件夹名>.previous-<UUID>` 目录。更换安装目录后请更新宿主中的程序路径。
+### Windows
 
-卸载时从「控制面板 → 程序和功能」或「设置 → 应用」中选择 Agent Bridge。确认后会清理当前用户的程序文件、应用登记、匹配的快捷方式与自启动项、应用配置、凭据、缓存、项目登记、可核实归属的测试证据和旧版备份。
+1. 将 v1.5.0 ZIP 完整解压到独立的临时目录，双击 `Install.cmd`。在「安装位置」确认原安装目录，必要时点击「使用上次位置」。
+2. 看到已检测到现有安装的提示后，点击「更新」。同目录升级保留配置、凭据、项目登记和已有备份，并将旧程序备份到同级 `<安装文件夹名>.previous-<UUID>` 目录。**请直接更新，卸载会清除用户数据。**
+3. 安装完成后点击「启动 Agent Bridge」。如果选择了新的安装目录，旧程序会留在原位置，请从新位置启动并更新各宿主的 MCP 程序路径。
+
+### macOS
+
+1. 打开 v1.5.0 DMG，将 Agent Bridge 拖到原来的「应用程序」目录，在 Finder 中选择「替换」。
+2. 推出磁盘映像，从「应用程序」启动新版。使用原来的 macOS 用户账户，保留应用支持目录和钥匙串中的凭据，以沿用已保存的设置和接入配置。
+
+### 升级后核验
+
+在「设置」中核对调度地址。同一实例、同一地址升级时，设备 Token 留空即可沿用已保存的值。更换协议、主机或端口后，请重新填写设备 Token。若已无法取得原值，可在调度管理页为该设备轮换 Token。改连新实例时，请使用新实例签发的设备 Token。点击「测试连接」和「保存并应用」，在「概览」检查本机 MCP、调度服务和推理后端。
+
+打开「Agent 接入」，核对原配置的授权项目。安装路径或本机端口变动时，重新复制接入文档并更新客户端配置。重载 MCP，重新调用 `bridge_identify` 申报主导模型，再调用 `bridge_info`，确认桌面端 `version` 和调度端 `connection.version` 都是 `1.5.0`。完成一次[纯文本派单和验收](MCP.md)。
+
+## 卸载桌面端
+
+**macOS**　先关闭登录自启动、撤销接入配置并退出程序，再移除应用。用户数据保存在 `~/Library/Application Support/AgentBridge` 和 `~/Library/Application Support/Agent Bridge`。彻底清理时核对需要保留的文件，再删除相应数据并在钥匙串中移除该应用的凭据。
+
+**Windows**　从「控制面板 → 程序和功能」或「设置 → 应用」中选择 Agent Bridge。确认后会清理当前用户的程序文件、应用登记、匹配的快捷方式与自启动项、应用配置、凭据、缓存、项目登记、可核实归属的测试证据和旧版备份。
 
 **Windows 卸载程序会逐个显示已登记的外部项目源码目录。** 默认选「否」保留当前目录。选「是」会永久删除该目录及全部内容。选「取消」会在清理开始前中止整个卸载。请核对完整路径并提前备份所需数据。
 

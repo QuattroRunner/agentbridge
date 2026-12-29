@@ -1,6 +1,6 @@
 # 部署调度器 v1.5.0
 
-调度器 v1.5.0 配套 Agent Bridge **桌面端 v1.4.0**。在运行本地模型的电脑上启动调度器，每台使用编程助手的电脑各自[安装桌面端](INSTALL.md)。多台电脑和多个项目可以共用同一个推理服务。
+推荐使用同一份 [v1.5.0 发行版](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) 中的调度器和桌面端。在运行本地模型的电脑上启动调度器，每台使用编程助手的电脑各自[安装桌面端](INSTALL.md)。多台电脑和多个项目可以共用同一个推理服务。
 
 - 使用本机显卡运行 Ollama 或 llama.cpp 时，选择 [Windows 或 macOS 原生版](#native)。
 - 已有 Docker 主机时，按引擎架构选择 [Linux 容器镜像](#docker)。
@@ -122,7 +122,7 @@ docker compose exec scheduler scheduler admin status
 
 ![原生调度器的服务设置，显示当前监听地址、端口和登录启动选项](images/service-zh-CN.png)
 
-- **同机使用**　保留 `127.0.0.1:18420`。原生版监听端口可填 1–65535。修改地址或端口后点击「保存服务设置」，按 `Ctrl+C` 停止调度器，再重新启动。从新地址打开管理页，并同步修改桌面端的「调度地址」。启动环境中的 `BIND` 和 `PORT` 分别优先于已保存的地址和端口。
+- **同机使用**　保留 `127.0.0.1:18420`。原生版监听端口可填 1–65535。修改地址或端口后点击「保存服务设置」，按 `Ctrl+C` 停止调度器，再重新启动。从新地址打开管理页，同步修改桌面端的「调度地址」并重新填写设备 Token。启动环境中的 `BIND` 和 `PORT` 分别优先于已保存的地址和端口。
 - **登录自启**　原生版勾选「登录系统时启动调度器」并保存，当前用户下次登录时会打开调度器终端。移动启动文件后，在新位置重新启用。登录启动项记录程序位置和显式指定的 `DATA_DIR`，临时设置的其他环境变量需在登录环境中另行提供。
 - **局域网共享**　原生版可绑定主机的局域网 IPv4 地址，`0.0.0.0` 监听所有 IPv4 网卡。Docker 版在 `.env` 设置 `LISTEN_IP`、`HOST_PORT` 和 `PUBLIC_URL`，再执行 `docker compose up -d --wait`。管理页显示容器内监听地址，宿主机端口可用 `docker compose port scheduler 18420` 查看。Compose 的 `restart` 策略控制容器重启。
 - **桌面端访问地址**　在「部署地址与预算设置」核对「客户端可达的服务地址」，例如 `http://scheduler.lan:18420`，确保桌面电脑能解析该主机名。HTTP 以明文传输凭据和任务内容。跨不可信网络时使用受信任的 HTTPS 反向代理，转发 `Authorization`，读取超时建议至少 60 秒。
@@ -135,7 +135,7 @@ docker compose exec scheduler scheduler admin status
 
 新建实例使用默认配置时，两项联网权限都关闭。配置了 `WEB_SEARCH_URL` 且尚未保存联网设置时，调度器沿用 v1.4.0 的行为，为主导端启用外部搜索 MCP。选定搜索引擎后，按需要分别勾选下列两项，点击「保存联网设置」。两项均取消勾选并保存即可关闭调度器提供的网页查询。
 
-- **允许主导模型联网搜索**　主导 Agent 通过桌面端调用搜索工具，独立于任务队列和推理次数。保存后等待桌面端同步，重载宿主 MCP，用 `tools/list` 和 `bridge_info.connection.web_search` 检查。
+- **允许主导模型联网搜索**　主导 Agent 通过桌面端调用搜索工具，独立于任务队列和推理次数。保存后等待桌面端同步，重载宿主 MCP。桌面端 v1.5.0 会按调度器选定的引擎更新 `tools/list` 中的工具说明和参数。[检查搜索工具](MCP.md#search)
 - **允许本地模型自主搜索**　直连 Ollama 或 llama.cpp 时，本地模型可提出公开关键词。调度器释放推理槽，搜索完成后把结果写入任务历史并重新排队。每次最多请求 5 条，每单默认最多 2 次，可设 1–10 次。每次解读搜索结果还需一轮推理，请为 `max_inference_calls` 留出额度。Qwen4 MCP 的内部联网策略由其服务管理。
 
 内置 **DuckDuckGo** 和 **Wikipedia** 支持关键词查询。调度器把查询词发送给所选服务。Wikipedia 根据关键词选择中文或英文站点。代理留空时直连，也可填带端口且不含用户名、密码的 HTTP、HTTPS 或 SOCKS5 地址，例如 `http://127.0.0.1:7890`。容器版请使用容器可达的代理地址。
@@ -150,12 +150,13 @@ docker compose exec scheduler scheduler admin status
 
 ## 从 v1.4.0 升级
 
-已安装桌面端 v1.4.0 的用户只需更新调度器。要保留原 Docker 实例的设备配对、管理员 Token、预算和任务记录，请在原 Compose 项目中沿用 `state` 命名卷。
+建议先更新调度器，再逐台更新桌面端。两版使用同一套 v1 协议，过渡期间桌面端 v1.4.0 可继续向调度器 v1.5.0 派单。要保留原 Docker 实例的设备配对、管理员 Token、预算和任务记录，请在原 Compose 项目中沿用 `state` 命名卷。
 
 1. **停止接单。** 在旧版管理页点击「暂停收单」，等待任务完成或点击「退回任务」。验收待审报告，核对推理槽已空闲、设备测试资源已释放。
 2. **备份。** 在原部署目录执行 `docker compose down`，保留数据卷。备份 `.env`、原 Compose 文件和 `state` 卷，记录原项目名与镜像版本。
 3. **更新。** 按[容器部署说明](#docker)导入 v1.5.0 对应架构的镜像，换用新版 [docker-compose.yml](../docker-compose.yml)，保留原 `.env`。如有自定义配置，合并时核对镜像标签、容器内 `BIND: 0.0.0.0`、端口映射和 `state:/data`。更换后端时同步修改 `BACKEND`、`BACKEND_URL` 和 `MODEL`。
-4. **启动核对。** 在原 Compose 项目下执行 `docker compose up -d --wait` 和 `docker compose exec scheduler scheduler admin status`。核对版本、模型、设备和[联网权限](#search)，确认探测成功后恢复收单。主导 Agent 重新申报型号，查收退回的任务，再做一次纯文本核验。需要回退时，停服并恢复匹配的旧版镜像、配置和数据备份。
+4. **启动核对。** 在原 Compose 项目下执行 `docker compose up -d --wait` 和 `docker compose exec scheduler scheduler admin status`。核对版本、模型、设备和[联网权限](#search)，确认探测成功后恢复收单。需要回退时，停服并恢复匹配的旧版镜像、配置和数据备份。
+5. **更新桌面端并试单。** 逐台[升级到桌面端 v1.5.0](INSTALL.md#upgrade)，重载 MCP 并重新申报主导模型。调用 `bridge_info`，确认 `version` 和 `connection.version` 均为 `1.5.0`。查收退回的任务，再做一次纯文本核验。
 
 **改用原生版。** 从 Docker 转到 Windows 或 macOS 原生版时，先处理原实例的任务并停服，保留原卷备份。原生版使用独立的用户数据目录。按[原生部署步骤](#native)选择本地模型，为各桌面端重新签发设备 Token，更新调度地址和凭据后测试连接。
 
