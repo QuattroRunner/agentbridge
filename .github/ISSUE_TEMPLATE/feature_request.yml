@@ -1,0 +1,25 @@
+name: 功能建议
+description: 说明希望改进的使用场景和预期效果
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请用虚构示例说明场景，省略凭据、内部地址和项目内容。
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 你希望完成什么任务？
+      description: 请描述当前操作和遇到的困难。
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 希望怎样改进？
+      description: 可以举一个具体例子，说明如何判断改进有效。
+    validations:
+      required: true
+  - type: input
+    id: clients
+    attributes:
+      label: 涉及的平台、客户端或推理后端

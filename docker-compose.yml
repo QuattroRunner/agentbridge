@@ -1,0 +1,26 @@
+services:
+  scheduler:
+    image: agent-bridge-scheduler:1.4.0-${SCHEDULER_ARCH:-amd64}
+    pull_policy: never
+    restart: unless-stopped
+    logging:
+      driver: "none"
+    ports:
+      - "${LISTEN_IP:-127.0.0.1}:${HOST_PORT:-18420}:18420"
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-http://127.0.0.1:18420}
+      BACKEND: ${BACKEND:-mock}
+      MODEL: ${MODEL:-demo}
+      BACKEND_URL: ${BACKEND_URL:-}
+      BACKEND_TOKEN: ${BACKEND_TOKEN:-}
+      WEB_SEARCH_URL: ${WEB_SEARCH_URL:-}
+      WEB_SEARCH_TOKEN: ${WEB_SEARCH_TOKEN:-}
+      UPSTREAM_TIMEOUT_SECONDS: ${UPSTREAM_TIMEOUT_SECONDS:-0}
+      CONTEXT_BYTES: ${CONTEXT_BYTES:-524288}
+    volumes:
+      - state:/data
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+volumes:
+  state:

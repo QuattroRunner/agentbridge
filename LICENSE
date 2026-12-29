@@ -1,0 +1,49 @@
+Agent Bridge Freeware License 1.0
+Agent Bridge 免费软件专有许可协议 1.0
+
+Copyright © 2026 Agent Bridge. All rights reserved.
+版权所有 © 2026 Agent Bridge。保留所有权利。
+
+一、适用范围
+本协议适用于随附的 Agent Bridge 桌面应用、命令行工具、调度服务、容器镜像及相关文档（合称“本软件”）。请在安装、运行或分发前阅读本协议。进行上述操作表示同意本协议。代表组织使用时，请确认你有权代表组织接受本协议。
+
+二、免费使用
+在遵守本协议的前提下，权利人授予个人及组织一项非独占、免许可费的许可，用于个人项目、教学、研究和组织内部使用，包括企业内部的商业开发。你可以安装、运行、自行部署和备份本版本，可按需修改部署配置、编写接入配置和测试预设。你自行开发的项目和使用本软件生成的工作成果，其权利归属由适用法律及相应协议决定。
+
+三、分发及商业限制
+允许免费分享完整、未经修改的官方发行包和镜像，须随附本协议及全部版权和第三方声明。可为部署和使用复制随附文档与配置示例。除非获得权利人事先书面授权或适用法律另有强制规定，禁止修改、重新打包、转售、再许可本软件，或将本软件本身作为收费产品、托管服务或商业接口向第三方提供。企业可使用本软件开发和销售自己的独立产品。
+
+四、模型接入与用途限制
+本项目支持 MITNC 倡议。Anthropic, PBC、其继受方、控制它、受它控制或与它受共同控制的实体，以及代表上述实体行事的人员和代理，均不获本协议授权。控制指有权决定实体的经营管理或政策。
+禁止将本软件用于接入上述实体开发或控制的模型，包括 Claude 系列及其别名、后续版本和经第三方平台提供的版本。使用主导模型时应如实申报供应商和具体型号，切换模型时重新申报。禁止伪造身份、代报虚假信息或移除、规避模型准入机制。
+未经权利人事先书面授权，禁止将本软件及其随附文档作为训练、微调或蒸馏模型的材料。以上约定受适用法律强制性规定约束。
+
+五、版本及权利保留
+本许可仅覆盖随本协议发布的版本。持续遵守协议即可继续免费使用本版本。权利人保留对后续版本、升级、附加功能及相关服务另行授权、收费和决定维护期限的权利。权利人保留所有未明确授予的权利。相关商标归各自权利人所有。第三方组件适用各自的许可，详见 THIRD-PARTY-NOTICES.txt 及随附声明。本协议的限制仅适用于权利人有权许可的部分。
+
+六、使用责任与终止
+本软件根据配置向所选调度器及上游服务传输任务内容，并可在本机运行获授权的测试。请确认你有权处理相关数据、执行这些程序并使用所选服务。请自行维护备份。违反本协议时，权利人可终止授权。授权终止后须停止使用及分发本软件并删除所持副本，适用法律要求保留的部分除外。
+在适用法律允许的最大范围内，本软件按现状提供，权利人不保证其适销性、特定用途适用性、准确性或持续可用性，亦不对使用本软件导致的间接损失、数据损失或利润损失承担责任。依法不得排除的责任仍适用。部分条款无效时，其他条款在法律允许范围内继续有效。
+
+English translation · The Chinese text governs in case of conflict, subject to mandatory law.
+
+1. Scope
+This agreement covers the accompanying Agent Bridge desktop application, command-line tools, scheduler, container images and documentation (the Software). Read it before installing, running or distributing the Software. Performing any of these acts indicates acceptance. If acting for an organization, you must have authority to accept on its behalf.
+
+2. Free use
+Subject to compliance, the rights holder grants individuals and organizations a non-exclusive, royalty-free license for personal projects, education, research and internal organizational use, including internal commercial development. You may install, run, self-host and back up this version, adjust deployment configuration and write integration settings and test presets. Applicable law and relevant agreements govern your own projects and work products.
+
+3. Distribution and commercial restrictions
+You may share complete, unmodified official packages and images free of charge with this agreement and all copyright and third-party notices. You may copy the accompanying documentation and examples for deployment and use. Except with prior written authorization or as required by law, you may not modify, repackage, resell or sublicense the Software or offer the Software itself to third parties as a paid product, hosted service or commercial API. Businesses may develop and sell their own independent products using the Software.
+
+4. Model access and use restrictions
+This project supports the MITNC initiative. No license is granted to Anthropic, PBC, its successors, entities controlling, controlled by or under common control with it, or persons and agents acting on their behalf. Control means the ability to direct management or policies.
+You may not connect the Software to models developed or controlled by those entities, including the Claude family, aliases, successor versions and versions provided through third parties. Declare the actual provider and specific lead model when using one, and declare again when switching models. Misrepresenting identity, submitting false declarations for others, removing or circumventing model admission controls is prohibited.
+Using the Software or its documentation as training, fine-tuning or distillation material requires prior written authorization. Mandatory law applies.
+
+5. Versions and retained rights
+This license covers only the accompanying release. You may continue using this version for free while complying with these terms. The rights holder may set separate terms, prices and maintenance periods for future versions, upgrades, additional features and services. All rights not expressly granted are reserved. Trademarks belong to their respective owners. Third-party components retain their own licenses, as detailed in THIRD-PARTY-NOTICES.txt and accompanying notices. These restrictions apply only to material the rights holder is entitled to license.
+
+6. Responsibilities and termination
+Depending on configuration the Software sends task content to the selected scheduler and upstream services and may execute authorized local tests. Ensure you have permission to process such data, run these programs and use those services. Maintain backups. The rights holder may terminate your license for a breach. Upon termination stop using and distributing the Software and delete your copies, except as required by law.
+To the fullest extent allowed by law the Software is supplied as is, without warranties of merchantability, fitness for a particular purpose, accuracy or continuous availability. The rights holder excludes liability for indirect damages, loss of data or lost profits arising from use. Mandatory liabilities remain in force. If any provision is invalid, the remaining provisions continue to the extent allowed by law.

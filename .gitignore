@@ -1,0 +1,22 @@
+# Only these distribution documents and deployment examples belong in Git.
+# Attach files in ReleaseAssets to the matching GitHub Release.
+*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/THIRD-PARTY-NOTICES.txt
+!/CHANGELOG.md
+!/SECURITY.md
+!/docker-compose.yml
+!/.env.example
+!/SHA256SUMS
+!/docs/
+!/docs/INSTALL.md
+!/docs/MCP.md
+!/docs/DEPLOY.md
+!/docs/PROJECTS.md
+!/.github/
+!/.github/ISSUE_TEMPLATE/
+!/.github/ISSUE_TEMPLATE/bug_report.yml
+!/.github/ISSUE_TEMPLATE/feature_request.yml
+/ReleaseAssets/
