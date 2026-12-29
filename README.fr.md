@@ -1,0 +1,74 @@
+# Agent Bridge
+
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [日本語](README.ja.md) · **Français** · [Русский](README.ru.md) · [Deutsch](README.de.md)
+
+Dans Cursor ou ChatGPT (Codex), gardez le modèle cloud de votre choix et faites participer un modèle de langage local (LLM) au développement dans la même conversation. Agent Bridge relie les deux modèles grâce à un service MCP sur votre ordinateur. Vous pouvez ainsi travailler avec les deux sans changer de modèle ni ouvrir une deuxième fenêtre de discussion.
+
+[Télécharger la version 1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [Licence](LICENSE) · [Signaler un problème](https://github.com/QuattroRunner/agentbridge/issues)
+
+## Le modèle cloud pilote le développement avec l’aide du modèle local
+
+Le modèle cloud analyse les besoins, répartit le travail et définit les critères d’acceptation. Il peut confier une partie de la conception, des calculs ou de la revue de code au modèle local et avancer en parallèle sur d’autres tâches. Seul le contexte utile à la tâche est transmis. Les conclusions et les résultats des tests reviennent dans la conversation d’origine. Vous évitez ainsi de répéter certaines informations, ce qui peut réduire la consommation de tokens dans le cloud. Le modèle cloud vérifie les résultats au regard des objectifs initiaux du projet, corrige les éventuels malentendus et intègre les contributions retenues.
+
+Prenons l’exemple d’une nouvelle fonctionnalité qui permet de **reprendre un téléchargement interrompu**.
+
+1. **Développer en parallèle.** Le modèle cloud définit l’interface et intègre l’indicateur de progression. À partir du code sélectionné, le modèle local conçoit la logique de reprise et propose les extraits de code essentiels ainsi que des cas de test.
+2. **Vérifier la solution de façon indépendante.** Le modèle local peut mettre la solution du modèle cloud à l’épreuve avec un contre-exemple. Si le serveur ignore l’en-tête `Range` et renvoie le fichier entier, ajouter la réponse à la suite du fragment déjà téléchargé duplique des données. Le modèle local peut proposer un test parmi les scénarios préconfigurés et autorisés. L’application de bureau l’exécute sur votre machine et transmet les résultats.
+3. **Valider dans la conversation d’origine.** Le modèle local renvoie ses recommandations et les éléments qui les étayent via une interface en lecture seule. Le modèle cloud vérifie la taille et le contenu du fichier, détermine les corrections et les tests complémentaires nécessaires, puis intègre les modifications validées au projet.
+
+**Plusieurs projets peuvent partager un même service d’inférence.** Le planificateur met en file d’attente les requêtes d’inférence locale des différents projets et ordinateurs, puis les traite une par une. Pendant qu’un Mac exécute des tests pour un projet, le modèle local peut relire le code d’un autre projet sur un poste Windows. Les deux assistants cloud peuvent poursuivre leur travail dans leurs conversations respectives.
+
+## Téléchargement et installation
+
+Vous pouvez héberger cette version vous-même et l’utiliser gratuitement à titre personnel ou en interne dans votre entreprise. L’application de bureau et la console d’administration du planificateur sont disponibles en chinois simplifié, chinois traditionnel, anglais, japonais, français, russe et allemand. Vous pouvez choisir le thème clair, le thème sombre ou celui du système.
+
+Choisissez l’application de bureau selon votre plateforme et l’image du planificateur selon l’architecture de l’hôte Docker. Vérifiez les fichiers téléchargés à l’aide de [SHA256SUMS](SHA256SUMS).
+
+| Plateforme | Téléchargement v1.4.0 |
+|---|---|
+| macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
+| Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
+| Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz) |
+| Linux Docker · ARM64 | [Agent-Bridge-Scheduler-1.4.0-linux-arm64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-Scheduler-1.4.0-linux-arm64.tar.gz) |
+
+### Démarrer le planificateur
+
+Téléchargez ou clonez ce dépôt. Placez l’archive de l’image dans le même répertoire que [docker-compose.yml](docker-compose.yml) et [.env.example](.env.example). Les commandes suivantes s’appliquent à Linux x86-64 avec une version de Docker Compose v2 prenant en charge `--wait`. Sur ARM64, remplacez `amd64` par `arm64` dans le nom du fichier image. Avant de démarrer le service, ouvrez `.env` et réglez `SCHEDULER_ARCH` sur `arm64`.
+
+```sh
+docker load -i Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz
+test -e .env || cp .env.example .env
+chmod 600 .env
+docker compose up -d --wait
+docker compose exec scheduler scheduler admin-token
+```
+
+Sur l’hôte Docker, ouvrez la [console d’administration du planificateur](http://127.0.0.1:18420/). Connectez-vous avec le jeton d’administration affiché dans le terminal, puis créez un jeton d’appareil distinct pour chaque ordinateur. Par défaut, seul l’hôte local peut accéder au service. Pour connecter d’autres ordinateurs, ouvrez `.env` et définissez `LISTEN_IP` et `PUBLIC_URL`. Relancez `docker compose up -d --wait` et mettez à jour l’adresse d’accès des clients dans la console.
+
+Le réglage par défaut `BACKEND=mock` permet de tester le déroulement des tâches avec des réponses simulées. Pour effectuer de véritables inférences, fournissez les poids du modèle et le service d’inférence. Suspendez la réception des tâches et attendez la fin de toute inférence en cours. Choisissez la connexion directe à llama (`llama_direct`) ou Qwen4 MCP (`qwen4_mcp`), puis renseignez `BACKEND_URL` et `MODEL`. Appliquez la configuration et réactivez la réception des tâches. [Guide de déploiement du planificateur (en chinois simplifié)](docs/DEPLOY.md)
+
+### Connecter votre assistant de programmation
+
+1. **Installez l’application de bureau.** Sous macOS, ouvrez le DMG et faites glisser l’application dans « Applications ». Sous Windows, extrayez l’intégralité du ZIP et lancez `Install.cmd`. Dans « Paramètres », saisissez le nom de l’appareil, l’URL du planificateur et le jeton de l’appareil. Cliquez sur « Tester la connexion », puis sur « Enregistrer et appliquer ». [Installation et mise à jour (en chinois simplifié)](docs/INSTALL.md)
+2. **Configurez MCP.** Dans « Accès agent », choisissez Cursor, ChatGPT (Codex), QoderCN, Qoder, Cline ou un client MCP générique. Générez les instructions de connexion et suivez-les pour intégrer les nouveaux paramètres à la configuration du client, puis rechargez MCP. [Connexion et délégation de tâches (en chinois simplifié)](docs/MCP.md)
+3. **Vérifiez la connexion.** Exécutez `tools/list`, puis déclarez le fournisseur et le nom exact du modèle qui pilote la session avec `bridge_identify`. Appelez `bridge_info` pour vérifier le profil de connexion, les projets autorisés et le service d’inférence.
+4. **Essayez une tâche en texte seul.** Demandez à l’assistant cloud de transmettre une question au modèle local via `bridge_submit`. Pour lire des fichiers ou exécuter des tests, importez le projet et précisez quels fichiers et scénarios de test sont autorisés. [Configuration des projets (en chinois simplifié)](docs/PROJECTS.md)
+
+## Tâches et données
+
+- **File d’attente.** Son état est conservé en mémoire. Après un redémarrage du planificateur, l’assistant à l’origine de la tâche examine les résultats disponibles et décide s’il faut la soumettre à nouveau.
+- **Fichiers et tests.** L’application de bureau lit uniquement le contenu explicitement sélectionné dans les projets autorisés. Elle exécute les tests selon les scénarios enregistrés sur la machine. Le contenu sélectionné et les résumés des résultats de test sont transmis au planificateur et au service d’inférence configuré.
+- **Recherche web.** Le planificateur transmet les requêtes à un service MCP de recherche configuré séparément. Si vous activez cette fonction, limitez les requêtes aux mots-clés et aux URL que vous pouvez rendre publics.
+- **Journaux.** Les journaux de test de l’application et les journaux de diagnostic du planificateur sont chacun limités à 7 jours et à 512 MiB. L’historique des tâches, les justificatifs des tests et la configuration obéissent à des règles de conservation distinctes.
+
+## Modèles autorisés et licence
+
+Ce projet soutient l’[initiative MITNC](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE) et utilise sa propre [licence propriétaire Agent Bridge Freeware License 1.0](LICENSE). Elle autorise l’usage personnel et interne en entreprise, l’auto-hébergement et le partage gratuit des distributions officielles complètes et intactes. Elle précise les restrictions relatives à la revente, aux modifications, à l’hébergement commercial et aux modèles utilisés.
+
+La connexion aux modèles d’Anthropic et de ses sociétés affiliées, y compris la gamme Claude, est interdite. L’assistant qui pilote la session doit déclarer le fournisseur réel et le nom exact de son modèle. Agent Bridge et le planificateur contrôlent chacun cette déclaration et la conservent uniquement en mémoire pendant 168 heures. Tout changement de modèle exige une nouvelle déclaration. Ce mécanisme repose sur l’exactitude des informations fournies par le client.
+
+## Retours et suggestions
+
+Posez vos questions et déposez vos suggestions dans les [Issues](https://github.com/QuattroRunner/agentbridge/issues). Si le problème concerne des identifiants ou la sécurité, consultez d’abord les [instructions de signalement (en chinois simplifié)](SECURITY.md).
+
+[Historique des versions (en chinois simplifié)](CHANGELOG.md) · [Mentions relatives aux composants tiers](THIRD-PARTY-NOTICES.txt)

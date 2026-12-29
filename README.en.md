@@ -1,0 +1,74 @@
+# Agent Bridge
+
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · **English** · [日本語](README.ja.md) · [Français](README.fr.md) · [Русский](README.ru.md) · [Deutsch](README.de.md)
+
+Keep using your chosen cloud model in Cursor or ChatGPT (Codex) and bring a local LLM into the same development workflow. Agent Bridge connects them through an MCP server on your computer. You can delegate work and review the results in the same chat, without switching models or opening a second window.
+
+[Download v1.4.0](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.4.0) · [SHA-256](SHA256SUMS) · [License](LICENSE) · [Issues](https://github.com/QuattroRunner/agentbridge/issues)
+
+## How cloud and local models build features together
+
+The cloud model leads the project. It clarifies requirements, breaks down the work and sets acceptance criteria. While it works on one part of a feature, it can ask a local model to design another part, check calculations or review code. Passing along only the relevant context and bringing the findings and test evidence back to the original chat can reduce repeated input and save cloud tokens. The cloud model checks the results against the original goal and resolves any misunderstandings before integrating the changes.
+
+Consider adding **resumable downloads** to an application.
+
+1. **Develop in parallel.** The cloud model defines the interface and connects the progress indicator. The local model uses the selected code to design the resume logic and suggest code snippets and test cases.
+2. **Check the design independently.** The local model can challenge an assumption with a counterexample. If a server ignores a `Range` request and returns the entire file, appending the response will duplicate data. The local model can propose a test from the approved presets. The desktop app runs it on your machine and reports the result.
+3. **Review in the original chat.** The local model returns recommendations and evidence through a read-only interface. The cloud model checks the file size and contents, decides what to change and whether to run more tests, and integrates the verified changes.
+
+**Multiple projects can share one inference server.** The scheduler queues local inference requests across projects and computers, processing one request at a time. While a Mac runs a test for one project, the local model can review code for another project on Windows. Both cloud agents can keep working in their own conversations.
+
+## Download and install
+
+You can self-host this release free of charge for personal and internal business use. The desktop app and scheduler dashboard support Simplified Chinese, Traditional Chinese, English, Japanese, French, Russian and German. Choose light mode, dark mode or the system theme.
+
+Choose a desktop package for your computer and a scheduler image for your Docker host's architecture. Verify your downloads against [SHA256SUMS](SHA256SUMS).
+
+| Platform | v1.4.0 download |
+|---|---|
+| macOS · Apple Silicon | [Agent-Bridge-1.4.0-mac-arm64.dmg](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-mac-arm64.dmg) |
+| Windows · x64 | [Agent-Bridge-1.4.0-win-x64.zip](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-1.4.0-win-x64.zip) |
+| Linux Docker · x86-64 | [Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz) |
+| Linux Docker · ARM64 | [Agent-Bridge-Scheduler-1.4.0-linux-arm64.tar.gz](https://github.com/QuattroRunner/agentbridge/releases/download/v1.4.0/Agent-Bridge-Scheduler-1.4.0-linux-arm64.tar.gz) |
+
+### Start the scheduler
+
+Download or clone this repository. Put the image archive in the directory containing [docker-compose.yml](docker-compose.yml) and [.env.example](.env.example). Run the following commands there on Linux x86-64 with a version of Docker Compose v2 that supports `--wait`. On ARM64, replace `amd64` with `arm64` in the archive name and set `SCHEDULER_ARCH` to `arm64` in `.env` before starting the service.
+
+```sh
+docker load -i Agent-Bridge-Scheduler-1.4.0-linux-amd64.tar.gz
+test -e .env || cp .env.example .env
+chmod 600 .env
+docker compose up -d --wait
+docker compose exec scheduler scheduler admin-token
+```
+
+On the Docker host, sign in to the [scheduler dashboard](http://127.0.0.1:18420/) with the admin token printed in the terminal. Issue a separate device token for each computer. By default, the scheduler accepts connections only from the host. To connect other computers, set `LISTEN_IP` and `PUBLIC_URL` in `.env`, rerun `docker compose up -d --wait` and update the client URL in the dashboard.
+
+The default `BACKEND=mock` lets you test the workflow. For inference, supply your own model weights and inference service. Pause new tasks and wait for inference to finish. Set the backend to direct llama access (`llama_direct`) or Qwen4 MCP (`qwen4_mcp`), configure `BACKEND_URL` and `MODEL`, apply the settings and resume accepting tasks. [Deployment guide in Simplified Chinese](docs/DEPLOY.md)
+
+### Connect your coding assistant
+
+1. **Install the desktop app.** On macOS, open the DMG and drag the app into Applications. On Windows, extract the entire ZIP and run `Install.cmd`. In **Settings**, enter the device name, scheduler URL and device token. Select **Test connection**, then **Save and apply**. [Installation and upgrades in Simplified Chinese](docs/INSTALL.md)
+2. **Configure MCP.** In **Agent access**, select Cursor, ChatGPT (Codex), QoderCN, Qoder, Cline or a generic MCP client. Generate the setup instructions, follow them to merge the new entry into your client configuration and reload MCP. [MCP guide in Simplified Chinese](docs/MCP.md)
+3. **Verify the connection.** Run `tools/list`. Call `bridge_identify` with the lead model's provider and exact model name. Use `bridge_info` to check the profile, authorized projects and inference backend.
+4. **Try a text task.** Ask the cloud assistant to send a question to the local model via `bridge_submit`. When a task needs files or tests, import the project and specify which files and test presets it may use. [Project setup in Simplified Chinese](docs/PROJECTS.md)
+
+## Tasks and data
+
+- **Queue.** The scheduler keeps the queue in memory. After a restart, the original cloud agent reviews the available results and decides whether to resubmit the task.
+- **Files and tests.** The desktop app reads only explicitly selected content from authorized projects and runs locally registered test presets. It sends the selected content and test summaries to the scheduler and the configured inference service.
+- **Web queries.** The scheduler forwards queries to a separately configured search MCP server. Only send keywords and URLs that are safe to share publicly.
+- **Logs.** Desktop test logs and scheduler diagnostic logs each have a retention limit of 7 days and 512 MiB. Task records, test evidence and configuration have separate retention policies.
+
+## Model access and license
+
+This project supports the [MITNC initiative](https://github.com/the-shop/mitnc/blob/v1.1/versions/MITNC-1.0/LICENSE) and uses its own proprietary [Agent Bridge Freeware License 1.0](LICENSE). It permits personal and internal business use, self-hosting and free redistribution of complete, unmodified official packages. The license details restrictions on resale, modification, commercial hosting and model access.
+
+The license prohibits connecting models from Anthropic and its affiliates, including the Claude family. The lead agent must declare its actual provider and exact model name. The desktop bridge and scheduler check the declaration independently and keep it only in memory for 168 hours. Declare again when switching models. This mechanism relies on accurate self-reporting.
+
+## Feedback
+
+For general questions and suggestions, open an [issue](https://github.com/QuattroRunner/agentbridge/issues). For security issues or anything involving credentials, first read the [security reporting instructions in Simplified Chinese](SECURITY.md).
+
+[Changelog in Simplified Chinese](CHANGELOG.md) · [Third-party notices](THIRD-PARTY-NOTICES.txt)

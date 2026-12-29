@@ -3,6 +3,12 @@
 *
 !/.gitignore
 !/README.md
+!/README.zh-TW.md
+!/README.en.md
+!/README.ja.md
+!/README.fr.md
+!/README.ru.md
+!/README.de.md
 !/LICENSE
 !/THIRD-PARTY-NOTICES.txt
 !/CHANGELOG.md
