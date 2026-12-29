@@ -21,6 +21,8 @@ Dans Cursor ou ChatGPT (Codex), gardez le modèle cloud de votre choix et faites
 
 Le modèle cloud analyse les besoins, répartit le travail et définit les critères d’acceptation. Il peut confier une partie de la conception, des calculs ou de la revue de code au modèle local et avancer en parallèle sur d’autres tâches. Seul le contexte utile à la tâche est transmis. Les conclusions et les résultats des tests reviennent dans la conversation d’origine. Vous évitez ainsi de répéter certaines informations, ce qui peut réduire la consommation de tokens dans le cloud. Le modèle cloud vérifie les résultats au regard des objectifs initiaux du projet, corrige les éventuels malentendus et intègre les contributions retenues.
 
+![Architecture d’Agent Bridge. Le modèle cloud de Cursor ou Codex délègue via le serveur MCP local. L’application lit les fichiers autorisés et exécute les tests. Le planificateur gère la file des projets, les appels au modèle local et les droits de recherche. Le rapport et les preuves reviennent dans la conversation initiale.](docs/images/architecture-fr.png)
+
 Prenons l’exemple d’une nouvelle fonctionnalité qui permet de **reprendre un téléchargement interrompu**.
 
 1. **Développer en parallèle.** Le modèle cloud définit l’interface et intègre l’indicateur de progression. À partir du code sélectionné, le modèle local conçoit la logique de reprise et propose les extraits de code essentiels ainsi que des cas de test.

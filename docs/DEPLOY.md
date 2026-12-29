@@ -8,6 +8,8 @@
 
 按平台下载发行包并核对 SHA-256。下方截图使用演示数据。[下载与安装](../README.md) · [SHA256SUMS](../SHA256SUMS)
 
+![Agent Bridge 架构图。Cursor 或 Codex 中的云端模型通过本机 MCP 向桌面端派单。桌面端读取授权文件、执行测试，调度器为多个项目排队调用本地模型并按权限搜索。报告和证据返回原会话验收。](images/architecture-zh-CN.png)
+
 <a id="native"></a>
 
 ## Windows 和 macOS 原生部署

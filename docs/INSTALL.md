@@ -6,6 +6,8 @@
 
 在每台使用编程助手的电脑上安装桌面端。用本机显卡推理时，在同一台电脑上运行原生调度器和 Ollama 或 llama.cpp。多台电脑共用一台推理主机时，只需在推理主机上运行一个调度器。[原生部署](DEPLOY.md#native) · [Docker 部署](DEPLOY.md#docker)
 
+![Agent Bridge 架构图。Cursor 或 Codex 中的云端模型通过本机 MCP 向桌面端派单。桌面端读取授权文件、执行测试，调度器为多个项目排队调用本地模型并按权限搜索。报告和证据返回原会话验收。](images/architecture-zh-CN.png)
+
 ## macOS · Apple Silicon
 
 ```sh

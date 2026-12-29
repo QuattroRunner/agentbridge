@@ -9,6 +9,8 @@
 
 调度器 1.5.0 兼容桌面端 1.4.0。更新前请暂停收单，完成或退回在途任务。重启后重载 MCP，由主导助手重新申报模型，按需重新派单。[下载桌面端和调度器](https://github.com/QuattroRunner/agentbridge/releases/tag/v1.5.0) · [六个发行包的校验清单](SHA256SUMS)
 
+![Agent Bridge 架构图。Cursor 或 Codex 中的云端模型通过本机 MCP 向桌面端派单。桌面端读取授权文件、执行测试，调度器为多个项目排队调用本地模型并按权限搜索。报告和证据返回原会话验收。](docs/images/architecture-zh-CN.png)
+
 ## 1.4.0 · 首个公开发行版
 
 - 提供 macOS Apple Silicon、Windows x64 桌面端，以及 Linux amd64 和 arm64 的 Docker 调度镜像。[下载与安装](README.md)

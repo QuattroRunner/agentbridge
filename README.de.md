@@ -21,6 +21,8 @@ Nutze in Cursor oder ChatGPT (Codex) weiterhin das Cloud-Modell deiner Wahl und 
 
 Das Cloud-Modell analysiert die Anforderungen, teilt die Arbeit auf und legt die Abnahmekriterien fest. Es kann Teile des Entwurfs, Berechnungen oder Code-Reviews an das lokale Modell delegieren und parallel an anderen Aufgaben weiterarbeiten. Das lokale Modell erhält nur den Kontext, den es für seine Aufgabe braucht. Seine Schlussfolgerungen und Testnachweise kommen in den ursprünglichen Chat zurück. So vermeidest du wiederholte Eingaben und kannst Cloud-Tokens sparen. Das Cloud-Modell prüft die Ergebnisse anhand der ursprünglichen Projektziele, korrigiert Missverständnisse und führt die Beiträge zusammen.
 
+![Architektur von Agent Bridge. Das Cloud-Modell in Cursor oder Codex verteilt Aufgaben über den lokalen MCP-Server. Die Desktop-App liest freigegebene Dateien und führt Tests aus. Der Scheduler stellt Anfragen mehrerer Projekte an das lokale Modell in eine Warteschlange und regelt den Suchzugriff. Berichte und Nachweise gelangen zur Prüfung zurück in den ursprünglichen Chat.](docs/images/architecture-de.png)
+
 Angenommen, ein Download-Manager soll **unterbrochene Downloads fortsetzen** können.
 
 1. **Parallel entwickeln.** Das Cloud-Modell legt die Schnittstelle fest und bindet die Fortschrittsanzeige ein. Anhand des ausgewählten Codes entwirft das lokale Modell die Logik für die Wiederaufnahme des Downloads und schlägt die wichtigsten Codeabschnitte und Testfälle vor.

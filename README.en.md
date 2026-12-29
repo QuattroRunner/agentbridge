@@ -21,6 +21,8 @@ Keep using your chosen cloud model in Cursor or ChatGPT (Codex) and bring a loca
 
 The cloud model leads the project. It clarifies requirements, breaks down the work and sets acceptance criteria. While it works on one part of a feature, it can ask a local model to design another part, check calculations or review code. Passing along only the relevant context and bringing the findings and test evidence back to the original chat can reduce repeated input and save cloud tokens. The cloud model checks the results against the original goal and resolves any misunderstandings before integrating the changes.
 
+![Agent Bridge architecture. A cloud model in Cursor or Codex delegates through local MCP. The desktop app reads approved files and runs tests. The scheduler queues requests from multiple projects for a local model and controls web search. Reports and evidence return to the original chat for review.](docs/images/architecture-en.png)
+
 Consider adding **resumable downloads** to an application.
 
 1. **Develop in parallel.** The cloud model defines the interface and connects the progress indicator. The local model uses the selected code to design the resume logic and suggest code snippets and test cases.
